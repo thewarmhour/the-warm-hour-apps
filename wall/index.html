@@ -6,7 +6,7 @@
 <title>To Someone I Miss | The Public Wall</title>
 <meta name="description" content="A public wall for the people we miss. Leave a few words for someone you carry with you, read the notes others left, and keep the ones that matter.">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#8A3B2A">
+<meta name="theme-color" content="#0E3524">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,41 +26,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FBF6EF; --card:#FFFDF9; --ink:#3E2A23; --soft:#7A5C50;
-  --accent:#8A3B2A; --accent2:#A4442F; --gold:#BC8C55; --line:#EBDCC8;
+  --bg:#0E3524; --card:#FFFDF9; --ink:#3E2A23; --soft:#7A5C50;
+  --accent:#C0392B; --accent2:#9E2B1E; --gold:#BC8C55; --line:#EBDCC8;
   --shadow:0 2px 14px rgba(62,42,35,.08);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
+body{margin:0;background:linear-gradient(180deg,#12452C 0%,#0B2C1C 340px) ,#0B2C1C;background-color:#0B2C1C;color:#F3EAD3;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600}
 a{color:var(--accent)}
-header{position:sticky;top:0;z-index:20;background:rgba(251,246,239,.92);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(9,34,21,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(217,164,91,.35)}
 .hwrap{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
 .hwrap img{width:34px;height:34px;border-radius:9px}
-.hwrap .brand{font-family:Georgia,serif;font-size:18px;color:var(--ink);text-decoration:none}
+.hwrap .brand{font-family:Georgia,serif;font-size:18px;color:#F7EFDC;text-decoration:none}
 .hwrap nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
-.hwrap nav a{color:var(--soft);text-decoration:none}
-.hwrap nav a:hover{color:var(--accent)}
+.hwrap nav a{color:#CDBFA0;text-decoration:none}
+.hwrap nav a:hover{color:#FF8A70}
 .share-btn{border:1px solid var(--accent);background:var(--accent);color:#FFF7EE;border-radius:999px;
   padding:6px 15px;font-size:13.5px;cursor:pointer;font-family:inherit}
 .share-btn:hover{background:var(--accent2)}
 main{max-width:960px;margin:0 auto;padding:0 16px 64px}
 .hero{text-align:center;padding:44px 8px 8px}
-.hero .kicker{letter-spacing:.22em;font-size:11px;color:var(--gold);text-transform:uppercase;margin:0 0 10px}
+.hero .kicker{letter-spacing:.22em;font-size:11px;color:#E4573D;text-transform:uppercase;margin:0 0 10px}
 .hero h1{font-size:clamp(32px,6vw,46px);margin:0 0 10px;line-height:1.15}
-.hero p{color:var(--soft);max-width:520px;margin:0 auto 20px;font-size:17px}
+.hero p{color:#DCD0AE;max-width:520px;margin:0 auto 20px;font-size:17px}
 .btn{display:inline-block;background:var(--accent);color:#FFF7EE;border:0;border-radius:999px;
   padding:12px 26px;font-size:16px;cursor:pointer;text-decoration:none;transition:background .15s}
 .btn:hover{background:var(--accent2)}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost{background:transparent;color:#FF8A70;border:1px solid #FF8A70}
 .btn.small{padding:8px 18px;font-size:14px}
 section{margin-top:44px}
-h2.sec{font-size:24px;margin:0 0 6px}
-p.sub{color:var(--soft);margin:0 0 18px}
+h2.sec{font-size:24px;margin:0 0 6px;color:#F7EFDC}
+p.sub{color:#CDBFA0;margin:0 0 18px}
+p.sub a{color:#FFB59D}
 form.note-form{position:relative;
   background:
     linear-gradient(90deg, transparent 0 35px, rgba(196,90,74,.25) 35px, rgba(196,90,74,.25) 36px, transparent 36px),
@@ -68,29 +69,29 @@ form.note-form{position:relative;
     #FFFDF4;
   border-radius:4px;padding:26px 24px 22px 52px;
   box-shadow:0 12px 26px rgba(62,42,35,.20), 0 2px 6px rgba(62,42,35,.14)}
-label{display:block;font-size:13px;color:var(--soft);margin:14px 0 5px}
+label{display:block;font-size:13px;color:#7A5C50;margin:14px 0 5px}
 label:first-child{margin-top:0}
-input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;
-  padding:11px 12px;font:inherit;background:rgba(255,255,255,.75);color:var(--ink)}
+input[type=text],textarea{width:100%;border:1px solid #EBDCC8;border-radius:10px;
+  padding:11px 12px;font:inherit;background:rgba(255,255,255,.75);color:#3E2A23}
 #f-to,#f-from{font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:22px;font-weight:600}
 #f-msg{font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:23px;font-weight:500;line-height:28px}
-input[type=file]{font-size:14px;color:var(--soft);margin-top:2px}
+input[type=file]{font-size:14px;color:#7A5C50;margin-top:2px}
 #f-photo-preview{max-width:180px;margin-top:10px;background:#FFF;padding:6px 6px 18px;
   box-shadow:0 4px 12px rgba(62,42,35,.25);transform:rotate(1.5deg)}
 textarea{min-height:96px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
-.check{display:flex;gap:9px;align-items:flex-start;margin:16px 0;font-size:14px;color:var(--soft)}
+.check{display:flex;gap:9px;align-items:flex-start;margin:16px 0;font-size:14px;color:#7A5C50}
 .check input{margin-top:3px}
-.form-note{font-size:13px;color:var(--soft);margin-top:12px}
+.form-note{font-size:13px;color:#7A5C50;margin-top:12px}
 /* ---------- The wall itself: a real wall surface ---------- */
 #wall-sec{margin-left:-16px;margin-right:-16px;padding:30px 16px 40px;
   background:
-    radial-gradient(130% 70% at 50% -10%, rgba(255,253,240,.85), rgba(255,253,240,0) 55%),
-    radial-gradient(rgba(122,84,58,.13) 1px, transparent 1.5px),
-    linear-gradient(180deg,#F0E1C9 0%,#EBDABE 60%,#E6D2B2 100%);
+    radial-gradient(130% 70% at 50% -10%, rgba(255,246,220,.16), rgba(255,246,220,0) 55%),
+    radial-gradient(rgba(0,0,0,.20) 1px, transparent 1.5px),
+    linear-gradient(180deg,#17603C 0%,#0F4529 60%,#0C3822 100%);
   background-size:auto,22px 22px,auto;
-  border-top:1px solid #D8C19C;border-bottom:1px solid #D8C19C;
-  box-shadow:inset 0 18px 30px -20px rgba(62,42,35,.5), inset 0 -18px 30px -20px rgba(62,42,35,.4)}
+  border-top:1px solid #07271A;border-bottom:1px solid #07271A;
+  box-shadow:inset 0 18px 30px -20px rgba(0,0,0,.65), inset 0 -18px 30px -20px rgba(0,0,0,.55)}
 #wall-sec h2.sec,#wall-sec p.sub{padding-left:2px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:34px 24px;padding-top:14px;align-items:start}
 /* ---------- Each note is a handwritten letter pinned to the wall ---------- */
@@ -105,8 +106,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   display:flex;flex-direction:column;gap:4px}
 .note::before{content:"";position:absolute;top:-13px;left:50%;width:108px;height:27px;z-index:3;
   transform:translateX(-50%) rotate(var(--tape,-3deg));
-  background:repeating-linear-gradient(45deg, rgba(196,152,90,.55) 0 8px, rgba(196,152,90,.40) 8px 16px);
-  box-shadow:0 2px 4px rgba(62,42,35,.20);opacity:.9}
+  background:repeating-linear-gradient(45deg, rgba(201,58,34,.60) 0 8px, rgba(201,58,34,.45) 8px 16px);
+  box-shadow:0 2px 4px rgba(0,0,0,.3);opacity:.95}
 .note.flash{outline:2px solid var(--gold)}
 .note .stamp{position:absolute;top:12px;right:12px;width:47px;background:#FFFDF9;padding:3px 3px 2px;
   border:2px dashed #C4A87F;box-shadow:0 1px 3px rgba(62,42,35,.18);transform:rotate(3deg);text-align:center}
@@ -125,7 +126,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .note .photo{background:#FFF;padding:7px 7px 24px;box-shadow:0 5px 14px rgba(62,42,35,.28);
   transform:rotate(1.6deg);margin:8px 4px 6px 0;position:relative}
 .note .photo::before{content:"";position:absolute;top:-10px;right:22px;width:64px;height:20px;z-index:2;
-  transform:rotate(24deg);background:rgba(196,152,90,.5);box-shadow:0 1px 3px rgba(62,42,35,.2)}
+  transform:rotate(24deg);background:rgba(201,58,34,.55);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .note .photo img{width:100%;display:block;border-radius:2px}
 .note .meta{font-size:11.5px;color:#A68B76;letter-spacing:.04em}
 .note .row{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:9px;border-top:1px dashed rgba(122,92,80,.35)}
@@ -149,41 +150,60 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:23px;line-height:1.4}
 #wall-sec .empty::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:25px;
   transform:translateX(-50%) rotate(-2deg);
-  background:repeating-linear-gradient(45deg, rgba(196,152,90,.55) 0 8px, rgba(196,152,90,.40) 8px 16px);
-  box-shadow:0 2px 4px rgba(62,42,35,.2)}
+  background:repeating-linear-gradient(45deg, rgba(201,58,34,.60) 0 8px, rgba(201,58,34,.45) 8px 16px);
+  box-shadow:0 2px 4px rgba(0,0,0,.3)}
 .keepsakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .keep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-.keep h3{margin:0 0 6px;font-size:19px}
-.keep p{color:var(--soft);font-size:14px;margin:0 0 12px}
+.keep h3{margin:0 0 6px;font-size:19px;color:#3E2A23}
+.keep p{color:#7A5C50;font-size:14px;margin:0 0 12px}
 .keep .price{font-family:Georgia,serif;font-size:22px;color:var(--accent);margin:0 0 12px}
 .prompt-card{position:fixed;left:50%;transform:translate(-50%,140%);bottom:16px;z-index:40;
   width:min(520px,calc(100% - 24px));background:var(--card);border:1px solid var(--gold);
   border-radius:16px;box-shadow:0 10px 34px rgba(62,42,35,.22);padding:18px 20px;transition:transform .35s ease}
 .prompt-card.show{transform:translate(-50%,0)}
-.prompt-card h3{margin:0 0 4px;font-size:18px}
-.prompt-card p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.prompt-card h3{margin:0 0 4px;font-size:18px;color:#3E2A23}
+.prompt-card p{margin:0 0 12px;color:#7A5C50;font-size:14px}
 .prompt-card .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:20px;
   color:var(--soft);cursor:pointer;line-height:1}
 .empty{color:var(--soft);text-align:center;padding:26px 0}
-footer{border-top:1px solid var(--line);margin-top:56px}
-.fwrap{max-width:960px;margin:0 auto;padding:22px 16px 34px;color:var(--soft);font-size:13px;
+footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
+.fwrap{max-width:960px;margin:0 auto;padding:22px 16px 34px;color:#B9AB8C;font-size:13px;
   display:flex;flex-wrap:wrap;gap:8px 20px}
-.fwrap a{color:var(--soft)}
+.fwrap a{color:#B9AB8C}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--ink);
   color:#FFF3E4;padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;transition:transform .3s}
 .toast.show{transform:translate(-50%,0)}
 
+
+/* red-green clash: every third letter is deep red paper with cream handwriting */
+.note:nth-child(3n){
+  background:
+    linear-gradient(90deg, transparent 0 35px, rgba(255,240,220,.35) 35px, rgba(255,240,220,.35) 36px, transparent 36px),
+    repeating-linear-gradient(180deg, #A52A1C 0 27px, rgba(255,240,220,.16) 27px, rgba(255,240,220,.16) 28px),
+    #A52A1C}
+.note:nth-child(3n)::before{background:repeating-linear-gradient(45deg, rgba(23,96,60,.65) 0 8px, rgba(23,96,60,.5) 8px 16px)}
+.note:nth-child(3n) .to,.note:nth-child(3n) .msg,.note:nth-child(3n) .from{color:#FFF1DC}
+.note:nth-child(3n) .meta{color:rgba(255,241,220,.65)}
+.note:nth-child(3n) .row{border-top-color:rgba(255,241,220,.35)}
+.note:nth-child(3n) .chip{border-color:rgba(255,241,220,.5);color:#FFE9CF;background:rgba(255,255,255,.08)}
+.note:nth-child(3n) .chip.hearted{color:#FFD9C9;border-color:#FFD9C9}
+.note:nth-child(3n) .postmark{border-color:rgba(255,241,220,.5)}
+.note:nth-child(3n) .postmark span{color:rgba(255,241,220,.75)}
+.note:nth-child(3n) .comment{border-bottom-color:rgba(255,241,220,.25);color:#FFE9CF}
+.note:nth-child(3n) .comment .when{color:rgba(255,241,220,.55)}
+.note:nth-child(3n) .report{color:rgba(255,241,220,.6)}
+.note:nth-child(3n) .comments{border-top-color:rgba(255,241,220,.35)}
 @media (max-width:640px){
   .brand{white-space:nowrap;flex-shrink:0}
   .hwrap nav{gap:11px;flex-wrap:wrap;justify-content:flex-end}
   .hwrap nav a{font-size:13px}
 }
 
-.getapp-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:0 2px 10px rgba(90,50,20,.06)}
-.getapp-card h3{font-family:Georgia,serif;font-size:21px;margin-bottom:6px}
-.steps{margin:12px 0 0 20px;color:var(--soft);font-size:15px}
+.getapp-card{color:#3E2A23;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:0 2px 10px rgba(90,50,20,.06)}
+.getapp-card h3{font-family:Georgia,serif;font-size:21px;margin-bottom:6px;color:#3E2A23}
+.steps{margin:12px 0 0 20px;color:#7A5C50;font-size:15px}
 .steps li{margin:7px 0}
-.steps b{color:var(--ink)}
+.steps b{color:#3E2A23}
 </style>
 </head>
 <body>
