@@ -178,6 +178,12 @@ footer{border-top:1px solid var(--line);margin-top:56px}
   .hwrap nav{gap:11px;flex-wrap:wrap;justify-content:flex-end}
   .hwrap nav a{font-size:13px}
 }
+
+.getapp-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:0 2px 10px rgba(90,50,20,.06)}
+.getapp-card h3{font-family:Georgia,serif;font-size:21px;margin-bottom:6px}
+.steps{margin:12px 0 0 20px;color:var(--soft);font-size:15px}
+.steps li{margin:7px 0}
+.steps b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -188,6 +194,7 @@ footer{border-top:1px solid var(--line);margin-top:56px}
     <nav>
       <a href="#leave">Leave a note</a>
       <a href="#keepsakes">Keepsakes</a>
+      <a href="#getapp">Get the app</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <button id="share-app" class="share-btn" type="button">Share</button>
@@ -233,7 +240,20 @@ footer{border-top:1px solid var(--line);margin-top:56px}
     </form>
   </section>
 
-  <section id="keepsakes">
+  
+<section id="getapp" aria-label="Get the app">
+  <div class="getapp-card">
+    <h3>Keep this wall on your home screen</h3>
+    <p class="muted">No app store, no download. Add it once, and it opens like an app, one tap from your home screen.</p>
+    <p style="margin-top:12px"><button class="btn" id="install-btn-2" type="button" style="display:none">Install the app</button></p>
+    <ol class="steps">
+      <li><b>iPhone, in Safari:</b> tap the Share button, then &#8220;Add to Home Screen&#8221;, then Add. If you do not see it, tap Share, then Edit Actions, and add &#8220;Add to Home Screen&#8221; there first.</li>
+      <li><b>Android, in Chrome:</b> tap the &#8942; menu, then &#8220;Add to Home screen&#8221; or &#8220;Install app&#8221;.</li>
+      <li><b>Computer, in Chrome:</b> click the install icon at the right end of the address bar.</li>
+    </ol>
+  </div>
+</section>
+<section id="keepsakes">
     <h2 class="sec">Keep the note, not just the moment</h2>
     <p class="sub">Some notes deserve to outlast a screen. These are made by hand, one at a time, and sent to you as a keepsake you can hold on to.</p>
     <div class="keepsakes">
@@ -535,6 +555,13 @@ function toast(msg){
   render();
 })();
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+
+<script>
+let deferredPrompt2 = null;
+window.addEventListener("beforeinstallprompt", function(e){ deferredPrompt2 = e; var b = document.getElementById("install-btn-2"); if(b) b.style.display = ""; });
+var installBtn2 = document.getElementById("install-btn-2");
+if(installBtn2){ installBtn2.addEventListener("click", async function(){ if(!deferredPrompt2) return; deferredPrompt2.prompt(); try{ await deferredPrompt2.userChoice; }catch(e){} deferredPrompt2 = null; installBtn2.style.display = "none"; }); }
 </script>
 </body>
 </html>

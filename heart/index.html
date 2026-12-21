@@ -148,6 +148,13 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
   .hwrap nav{gap:11px;flex-wrap:wrap;justify-content:flex-end}
   .hwrap nav a{font-size:13px}
 }
+
+.getapp-card{background:linear-gradient(160deg,#38264A,#2C1E3C);border:1px solid #4A3560;border-radius:16px;padding:22px 20px;box-shadow:0 10px 26px rgba(10,5,18,.35)}
+.getapp-card h3{font-family:"Fraunces",Georgia,serif;font-size:21px;color:#F5EDF7;margin-bottom:6px}
+.getapp-card .muted{color:var(--lav)}
+.steps{margin:12px 0 0 20px;color:#D9CFE8;font-size:15px}
+.steps li{margin:7px 0}
+.steps b{color:#FFF3F7}
 </style>
 </head>
 <body>
@@ -159,6 +166,7 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
       <a href="#ask">Ask</a>
       <a href="#conversations">Conversations</a>
       <a href="#words">Words that help</a>
+      <a href="#getapp">Get the app</a>
       <a href="privacy.html">Privacy</a>
       <button id="share-app" class="share-btn" type="button">Share</button>
     </nav>
@@ -204,7 +212,20 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
     </form>
   </section>
 
-  <section id="words">
+  
+<section id="getapp" aria-label="Get the app">
+  <div class="getapp-card">
+    <h3>Keep Heart in Draft on your home screen</h3>
+    <p class="muted">No app store, no download. Add it once, and it opens like an app, one tap from your home screen.</p>
+    <p style="margin-top:12px"><button class="btn" id="install-btn-2" type="button" style="display:none">Install the app</button></p>
+    <ol class="steps">
+      <li><b>iPhone, in Safari:</b> tap the Share button, then &#8220;Add to Home Screen&#8221;, then Add. If you do not see it, tap Share, then Edit Actions, and add &#8220;Add to Home Screen&#8221; there first.</li>
+      <li><b>Android, in Chrome:</b> tap the &#8942; menu, then &#8220;Add to Home screen&#8221; or &#8220;Install app&#8221;.</li>
+      <li><b>Computer, in Chrome:</b> click the install icon at the right end of the address bar.</li>
+    </ol>
+  </div>
+</section>
+<section id="words">
     <h2 class="sec">When you know what you feel, but not what to say</h2>
     <p class="sub">Some conversations are too important to improvise. These are written for exactly those moments.</p>
     <div class="offers">
@@ -450,6 +471,13 @@ function toast(msg){
   render();
 })();
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+
+<script>
+let deferredPrompt2 = null;
+window.addEventListener("beforeinstallprompt", function(e){ deferredPrompt2 = e; var b = document.getElementById("install-btn-2"); if(b) b.style.display = ""; });
+var installBtn2 = document.getElementById("install-btn-2");
+if(installBtn2){ installBtn2.addEventListener("click", async function(){ if(!deferredPrompt2) return; deferredPrompt2.prompt(); try{ await deferredPrompt2.userChoice; }catch(e){} deferredPrompt2 = null; installBtn2.style.display = "none"; }); }
 </script>
 </body>
 </html>
