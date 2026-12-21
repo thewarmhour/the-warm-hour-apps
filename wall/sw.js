@@ -1,5 +1,5 @@
 /* To Someone I Miss — service worker. Cache-first app shell, offline friendly. */
-const CACHE = "tsim-wall-v10";
+const CACHE = "tsim-wall-v11";
 const SHELL = [
   ".",
   "index.html",

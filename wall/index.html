@@ -359,7 +359,7 @@ async function sb(path, opts){
   return res.status===204 ? null : res.json();
 }
 async function loadShared(){
-  const notes = await sb("wall_notes?select=*&order=created_at.desc&limit=200");
+  const notes = await sb("wall_notes?select=*&lang=eq.en&order=created_at.desc&limit=200");
   const out = [];
   for(const n of notes){
     const cs = await sb("wall_comments?note_id=eq."+n.id+"&select=*&order=created_at.asc");

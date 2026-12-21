@@ -303,7 +303,7 @@ async function sb(path, opts){
   return res.status===204 ? null : res.json();
 }
 async function loadShared(){
-  const qs = await sb("heart_questions?select=*&order=created_at.desc&limit=200");
+  const qs = await sb("heart_questions?select=*&lang=eq.en&order=created_at.desc&limit=200");
   const out = [];
   for(const q of qs){
     const rs = await sb("heart_replies?question_id=eq."+q.id+"&select=*&order=created_at.asc");
