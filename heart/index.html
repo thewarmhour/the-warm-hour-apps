@@ -51,6 +51,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(29,20,37,.88);backdrop-f
 .hwrap nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
 .hwrap nav a{color:var(--lav-soft);text-decoration:none}
 .hwrap nav a:hover{color:var(--rose-soft)}
+.share-btn{border:1px solid var(--accent);background:linear-gradient(135deg,#D96C8A,#B84A6E);color:#FFF5F8;
+  border-radius:999px;padding:6px 15px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.share-btn:hover{background:linear-gradient(135deg,#E07B9B,#C2517C)}
 main{max-width:860px;margin:0 auto;padding:0 16px 64px}
 .hero{text-align:center;padding:52px 8px 10px;position:relative}
 .hero::after{content:"";position:absolute;left:50%;top:6px;transform:translateX(-50%);width:340px;height:340px;
@@ -151,6 +154,7 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
       <a href="#conversations">Conversations</a>
       <a href="#words">Words that help</a>
       <a href="privacy.html">Privacy</a>
+      <button id="share-app" class="share-btn" type="button">Share</button>
     </nav>
   </div>
 </header>
@@ -161,6 +165,7 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
     <h1>It's okay to <em>not know</em>.</h1>
     <p>Write what's on your mind about love or relationships. Hear how other people see it, or leave a few words for someone else. No account, no real names.</p>
     <a class="btn" href="#ask">Write a post</a>
+    <button class="btn" id="share-hero" type="button" style="background:transparent;border:1px solid var(--rose-soft);color:var(--rose-soft);box-shadow:none">Share</button>
   </div>
 
   <section id="conversations">
@@ -353,6 +358,16 @@ async function shareQ(q){
   try{ await navigator.clipboard.writeText(data.url); toast("Link copied"); }
   catch(e){ toast("Copy this link: "+data.url); }
 }
+async function shareHeart(){
+  const data = { title:"Heart in Draft — It's okay to not know",
+    text:"An open forum for the relationship questions you can't say out loud. Ask anonymously, answer kindly.",
+    url: location.href.split("#")[0] };
+  if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(data.url); toast("Link copied. Paste it anywhere to share."); }
+  catch(e){ toast("Copy this link: "+data.url); }
+}
+document.getElementById("share-app").addEventListener("click", shareHeart);
+document.getElementById("share-hero").addEventListener("click", shareHeart);
 
 document.getElementById("ask-form").addEventListener("submit", async (e)=>{
   e.preventDefault();

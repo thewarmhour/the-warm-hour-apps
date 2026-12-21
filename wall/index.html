@@ -45,6 +45,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,239,.92);backdro
 .hwrap nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
 .hwrap nav a{color:var(--soft);text-decoration:none}
 .hwrap nav a:hover{color:var(--accent)}
+.share-btn{border:1px solid var(--accent);background:var(--accent);color:#FFF7EE;border-radius:999px;
+  padding:6px 15px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.share-btn:hover{background:var(--accent2)}
 main{max-width:960px;margin:0 auto;padding:0 16px 64px}
 .hero{text-align:center;padding:44px 8px 8px}
 .hero .kicker{letter-spacing:.22em;font-size:11px;color:var(--gold);text-transform:uppercase;margin:0 0 10px}
@@ -181,6 +184,7 @@ footer{border-top:1px solid var(--line);margin-top:56px}
       <a href="#keepsakes">Keepsakes</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
+      <button id="share-app" class="share-btn" type="button">Share</button>
     </nav>
   </div>
 </header>
@@ -191,6 +195,7 @@ footer{border-top:1px solid var(--line);margin-top:56px}
     <h1>Who do you miss?</h1>
     <p>A few words, a place on the wall. No account, no audience to perform for. Just the note, left where others who understand can find it.</p>
     <a class="btn" href="#leave">Leave a note</a>
+    <button class="btn ghost" id="share-hero" type="button">Share this wall</button>
   </div>
 
   <section id="wall-sec">
@@ -406,6 +411,16 @@ async function shareNote(n){
   try{ await navigator.clipboard.writeText(data.url); toast("Link copied"); }
   catch(e){ toast("Copy this link: "+data.url); }
 }
+async function shareWall(){
+  const data = { title:"To Someone I Miss — The Public Wall",
+    text:"A public wall for the people we miss. Leave a letter for someone you carry with you.",
+    url: location.href.split("#")[0] };
+  if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(data.url); toast("Link copied. Paste it anywhere to share."); }
+  catch(e){ toast("Copy this link: "+data.url); }
+}
+document.getElementById("share-app").addEventListener("click", shareWall);
+document.getElementById("share-hero").addEventListener("click", shareWall);
 
 async function uploadPhoto(file){
   const url = URL.createObjectURL(file);
