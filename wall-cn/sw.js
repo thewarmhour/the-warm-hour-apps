@@ -1,5 +1,5 @@
 /* 想你 — service worker. Cache-first app shell, offline friendly. */
-const CACHE = "tsim-wall-cn-v3";
+const CACHE = "tsim-wall-cn-v4";
 const SHELL = [
   ".",
   "index.html",
