@@ -21,6 +21,9 @@
 <meta name="twitter:title" content="To Someone I Miss — The Public Wall">
 <meta name="twitter:description" content="A quiet public wall for the people we miss. Leave a note for someone you carry with you.">
 <meta name="twitter:image" content="og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FBF6EF; --card:#FFFDF9; --ink:#3E2A23; --soft:#7A5C50;
@@ -55,40 +58,96 @@ main{max-width:960px;margin:0 auto;padding:0 16px 64px}
 section{margin-top:44px}
 h2.sec{font-size:24px;margin:0 0 6px}
 p.sub{color:var(--soft);margin:0 0 18px}
-form.note-form{background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:20px;box-shadow:var(--shadow)}
+form.note-form{position:relative;
+  background:
+    linear-gradient(90deg, transparent 0 35px, rgba(196,90,74,.25) 35px, rgba(196,90,74,.25) 36px, transparent 36px),
+    repeating-linear-gradient(180deg, #FFFDF4 0 27px, rgba(90,120,160,.12) 27px, rgba(90,120,160,.12) 28px),
+    #FFFDF4;
+  border-radius:4px;padding:26px 24px 22px 52px;
+  box-shadow:0 12px 26px rgba(62,42,35,.20), 0 2px 6px rgba(62,42,35,.14)}
 label{display:block;font-size:13px;color:var(--soft);margin:14px 0 5px}
 label:first-child{margin-top:0}
 input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;
-  padding:11px 12px;font:inherit;background:#FFF;color:var(--ink)}
+  padding:11px 12px;font:inherit;background:rgba(255,255,255,.75);color:var(--ink)}
+#f-to,#f-from{font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:22px;font-weight:600}
+#f-msg{font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:23px;font-weight:500;line-height:28px}
+input[type=file]{font-size:14px;color:var(--soft);margin-top:2px}
+#f-photo-preview{max-width:180px;margin-top:10px;background:#FFF;padding:6px 6px 18px;
+  box-shadow:0 4px 12px rgba(62,42,35,.25);transform:rotate(1.5deg)}
 textarea{min-height:96px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
 .check{display:flex;gap:9px;align-items:flex-start;margin:16px 0;font-size:14px;color:var(--soft)}
 .check input{margin-top:3px}
 .form-note{font-size:13px;color:var(--soft);margin-top:12px}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+/* ---------- The wall itself: a real wall surface ---------- */
+#wall-sec{margin-left:-16px;margin-right:-16px;padding:30px 16px 40px;
+  background:
+    radial-gradient(130% 70% at 50% -10%, rgba(255,253,240,.85), rgba(255,253,240,0) 55%),
+    radial-gradient(rgba(122,84,58,.13) 1px, transparent 1.5px),
+    linear-gradient(180deg,#F0E1C9 0%,#EBDABE 60%,#E6D2B2 100%);
+  background-size:auto,22px 22px,auto;
+  border-top:1px solid #D8C19C;border-bottom:1px solid #D8C19C;
+  box-shadow:inset 0 18px 30px -20px rgba(62,42,35,.5), inset 0 -18px 30px -20px rgba(62,42,35,.4)}
+#wall-sec h2.sec,#wall-sec p.sub{padding-left:2px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:34px 24px;padding-top:14px;align-items:start}
+/* ---------- Each note is a handwritten letter pinned to the wall ---------- */
+.note{position:relative;
+  background:
+    linear-gradient(90deg, transparent 0 35px, rgba(196,90,74,.32) 35px, rgba(196,90,74,.32) 36px, transparent 36px),
+    repeating-linear-gradient(180deg, #FFFDF4 0 27px, rgba(90,120,160,.16) 27px, rgba(90,120,160,.16) 28px),
+    #FFFDF4;
+  border-radius:3px;padding:34px 20px 14px 48px;
+  box-shadow:0 12px 24px rgba(62,42,35,.30), 0 2px 6px rgba(62,42,35,.20);
+  transform:rotate(var(--tilt,0deg));
+  display:flex;flex-direction:column;gap:4px}
+.note::before{content:"";position:absolute;top:-13px;left:50%;width:108px;height:27px;z-index:3;
+  transform:translateX(-50%) rotate(var(--tape,-3deg));
+  background:repeating-linear-gradient(45deg, rgba(196,152,90,.55) 0 8px, rgba(196,152,90,.40) 8px 16px);
+  box-shadow:0 2px 4px rgba(62,42,35,.20);opacity:.9}
 .note.flash{outline:2px solid var(--gold)}
-.note .to{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.note .msg{font-family:Georgia,serif;font-size:17px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
-.note .from{font-size:13px;color:var(--soft)}
-.note .meta{font-size:12px;color:#B49B8A}
-.note .row{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
-.chip{border:1px solid var(--line);background:#FFF;border-radius:999px;padding:5px 12px;
+.note .stamp{position:absolute;top:12px;right:12px;width:47px;background:#FFFDF9;padding:3px 3px 2px;
+  border:2px dashed #C4A87F;box-shadow:0 1px 3px rgba(62,42,35,.18);transform:rotate(3deg);text-align:center}
+.note .stamp img{width:100%;display:block;border-radius:1px}
+.note .stamp span{display:block;font-size:6.5px;letter-spacing:.14em;color:#8A6B4A;margin-top:2px;font-family:Georgia,serif}
+.note .postmark{position:absolute;top:20px;right:46px;width:56px;height:56px;border:1.6px solid rgba(74,58,48,.38);
+  border-radius:50%;transform:rotate(-13deg);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.note .postmark span{font-size:8.5px;letter-spacing:.1em;color:rgba(74,58,48,.55);text-align:center;line-height:1.5;
+  text-transform:uppercase;font-family:Georgia,serif}
+.note .to{font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:26px;font-weight:600;
+  color:#43302A;line-height:28px;padding-right:96px}
+.note .msg{font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:23px;font-weight:500;
+  line-height:28px;color:#3D2E28;white-space:pre-wrap;word-wrap:break-word}
+.note .from{font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:22px;font-weight:600;
+  color:#43302A;text-align:right;line-height:28px}
+.note .photo{background:#FFF;padding:7px 7px 24px;box-shadow:0 5px 14px rgba(62,42,35,.28);
+  transform:rotate(1.6deg);margin:8px 4px 6px 0;position:relative}
+.note .photo::before{content:"";position:absolute;top:-10px;right:22px;width:64px;height:20px;z-index:2;
+  transform:rotate(24deg);background:rgba(196,152,90,.5);box-shadow:0 1px 3px rgba(62,42,35,.2)}
+.note .photo img{width:100%;display:block;border-radius:2px}
+.note .meta{font-size:11.5px;color:#A68B76;letter-spacing:.04em}
+.note .row{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:9px;border-top:1px dashed rgba(122,92,80,.35)}
+.chip{border:1px solid rgba(122,92,80,.45);background:rgba(255,255,255,.55);border-radius:999px;padding:5px 12px;
   font-size:13px;cursor:pointer;color:var(--soft)}
 .chip:hover{border-color:var(--gold);color:var(--accent)}
 .chip.hearted{color:var(--accent2);border-color:var(--accent2);background:#FBEEE7}
 .chip .n{font-weight:600}
 .report{margin-left:auto;font-size:12px;color:#B49B8A;text-decoration:none}
 .report:hover{color:var(--accent)}
-.comments{display:none;border-top:1px solid var(--line);padding-top:10px}
+.comments{display:none;border-top:1px dashed rgba(122,92,80,.35);padding-top:10px}
 .comments.open{display:block}
-.comment{font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.comment{font-size:14px;padding:7px 0;border-bottom:1px dashed rgba(122,92,80,.25)}
 .comment:last-of-type{border-bottom:0}
 .comment .when{font-size:11px;color:#B49B8A}
 .cform{display:flex;gap:8px;margin-top:10px}
 .cform input{flex:1}
+#wall-sec .empty{position:relative;background:#FFFDF4;color:#7A5C50;text-align:center;
+  padding:30px 22px 22px;max-width:420px;margin:18px auto 4px;border-radius:3px;
+  box-shadow:0 10px 22px rgba(62,42,35,.28);transform:rotate(-1deg);
+  font-family:"Caveat","Segoe Script","Bradley Hand",cursive;font-size:23px;line-height:1.4}
+#wall-sec .empty::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:25px;
+  transform:translateX(-50%) rotate(-2deg);
+  background:repeating-linear-gradient(45deg, rgba(196,152,90,.55) 0 8px, rgba(196,152,90,.40) 8px 16px);
+  box-shadow:0 2px 4px rgba(62,42,35,.2)}
 .keepsakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .keep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
 .keep h3{margin:0 0 6px;font-size:19px}
@@ -136,14 +195,14 @@ footer{border-top:1px solid var(--line);margin-top:56px}
 
   <section id="wall-sec">
     <h2 class="sec">The Wall</h2>
-    <p class="sub">Notes left by people who are carrying someone with them.</p>
+    <p class="sub">Letters pinned to the wall by people who are carrying someone with them.</p>
     <div class="wall" id="wall"></div>
-    <p class="empty" id="wall-empty" hidden>Nothing here yet. Yours could be the first note on this wall.</p>
+    <p class="empty" id="wall-empty" hidden>This wall is waiting for its first letter. Yours could be the one that starts it.</p>
   </section>
 
   <section id="leave">
-    <h2 class="sec">Leave a note</h2>
-    <p class="sub">Free to post. Appears right away. Only share what you are comfortable making public. <a href="leave-a-note.html">Not sure what to write?</a></p>
+    <h2 class="sec">Write a letter</h2>
+    <p class="sub">Free to post. It goes up on the wall as a letter, right away. Only share what you are comfortable making public. <a href="leave-a-note.html">Not sure what to write?</a></p>
     <form class="note-form" id="note-form">
       <label for="f-to">To</label>
       <input type="text" id="f-to" maxlength="60" placeholder="Mom, Grandpa, Daisy, my old friend…" required>
@@ -151,11 +210,14 @@ footer{border-top:1px solid var(--line);margin-top:56px}
       <textarea id="f-msg" maxlength="500" placeholder="One thing you remember, or one thing you wish you'd said." required></textarea>
       <label for="f-from">From <span style="color:#B49B8A">(optional)</span></label>
       <input type="text" id="f-from" maxlength="60" placeholder="Your name, or leave it blank">
+      <label for="f-photo">Add a photo <span style="color:#B49B8A">(optional, it will hang beside your letter)</span></label>
+      <input type="file" id="f-photo" accept="image/jpeg,image/png,image/webp">
+      <img id="f-photo-preview" alt="" hidden>
       <div class="check">
         <input type="checkbox" id="f-age" required>
         <label for="f-age" style="margin:0">I am 18 or older, and these words are mine to share.</label>
       </div>
-      <button class="btn" type="submit">Put it on the wall</button>
+      <button class="btn" type="submit">Pin it on the wall</button>
       <p class="form-note">Please don't include addresses, phone numbers, or photos of children. The wall is public, anyone can read what you leave here.</p>
     </form>
   </section>
@@ -248,7 +310,7 @@ async function loadShared(){
   const out = [];
   for(const n of notes){
     const cs = await sb("wall_comments?note_id=eq."+n.id+"&select=*&order=created_at.asc");
-    out.push({ id:n.id, to:n.to_name, from:n.from_name||"", text:n.body,
+    out.push({ id:n.id, to:n.to_name, from:n.from_name||"", text:n.body, photo:n.photo_url||"",
       ts:new Date(n.created_at).getTime(), hearts:n.hearts||0,
       comments: cs.map(c=>({text:c.body, ts:new Date(c.created_at).getTime()})) });
   }
@@ -265,6 +327,10 @@ function when(ts){
   if(days<30) return days+" days ago"; return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
 }
 function noteLink(id){ return location.href.split("#")[0] + "#note-" + id; }
+function hashOf(id){ let h=0; const s=String(id); for(let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))>>>0; } return h; }
+function tiltFor(id){ return (((hashOf(id)%25)-12)/10).toFixed(2); }
+function tapeFor(id){ return (((hashOf(id)>>3)%9)-4).toFixed(1); }
+function postmarkFor(ts){ const d=new Date(ts); return d.toLocaleDateString("en-US",{month:"short"})+"<br>"+d.getFullYear(); }
 
 function render(){
   const notes = db.notes.slice().sort((a,b)=>b.ts-a.ts);
@@ -273,11 +339,16 @@ function render(){
   for(const n of notes){
     const card = document.createElement("article");
     card.className = "note"; card.id = "note-"+n.id;
+    card.style.setProperty("--tilt", tiltFor(n.id)+"deg");
+    card.style.setProperty("--tape", tapeFor(n.id)+"deg");
     const hearted = db.hearted.includes(n.id);
     card.innerHTML =
-      '<div class="to">To · '+esc(n.to)+'</div>'+
+      '<div class="stamp"><img src="icons/icon-192.png" alt=""><span>Forever</span></div>'+
+      '<div class="postmark"><span>'+postmarkFor(n.ts)+'</span></div>'+
+      '<div class="to">Dear '+esc(n.to)+',</div>'+
+      (n.photo ? '<div class="photo"><img src="'+esc(n.photo)+'" alt="A photo left with this letter" loading="lazy"></div>' : '')+
       '<div class="msg">'+esc(n.text)+'</div>'+
-      (n.from ? '<div class="from">From · '+esc(n.from)+'</div>' : '')+
+      (n.from ? '<div class="from">&mdash; '+esc(n.from)+'</div>' : '')+
       '<div class="meta">'+when(n.ts)+'</div>'+
       '<div class="row">'+
         '<button class="chip heart'+(hearted?' hearted':'')+'" aria-label="Send a heart">♥ <span class="n">'+(n.hearts||0)+'</span></button>'+
@@ -336,24 +407,54 @@ async function shareNote(n){
   catch(e){ toast("Copy this link: "+data.url); }
 }
 
+async function uploadPhoto(file){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((res, rej)=>{ const i = new Image(); i.onload = ()=>res(i); i.onerror = rej; i.src = url; });
+    const scale = Math.min(1, 1200/Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(img.naturalWidth*scale); cv.height = Math.round(img.naturalHeight*scale);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(res=>cv.toBlob(res, "image/jpeg", 0.85));
+    if(!blob) throw new Error("photo encode failed");
+    const name = "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+".jpg";
+    const res = await fetch(CONFIG.SUPABASE_URL+"/storage/v1/object/wall-photos/"+name, {
+      method:"POST",
+      headers:{ apikey:CONFIG.SUPABASE_ANON_KEY, Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY, "Content-Type":"image/jpeg" },
+      body: blob });
+    if(!res.ok) throw new Error("photo upload "+res.status);
+    return CONFIG.SUPABASE_URL+"/storage/v1/object/public/wall-photos/"+name;
+  } finally { URL.revokeObjectURL(url); }
+}
+document.getElementById("f-photo").addEventListener("change", (e)=>{
+  const f = e.target.files && e.target.files[0];
+  const pv = document.getElementById("f-photo-preview");
+  if(f){ pv.src = URL.createObjectURL(f); pv.hidden = false; } else { pv.hidden = true; pv.removeAttribute("src"); }
+});
 document.getElementById("note-form").addEventListener("submit", async (e)=>{
   e.preventDefault();
   const to = document.getElementById("f-to").value.trim();
   const text = document.getElementById("f-msg").value.trim();
   const from = document.getElementById("f-from").value.trim();
   if(!to || !text) return;
-  const note = { id:"n"+Date.now().toString(36), to:to, from:from, text:text, ts:Date.now(), hearts:0, comments:[] };
+  const note = { id:"n"+Date.now().toString(36), to:to, from:from, text:text, photo:"", ts:Date.now(), hearts:0, comments:[] };
   if(SHARED){
+    const fileEl = document.getElementById("f-photo");
+    if(fileEl.files && fileEl.files[0]){
+      try{ note.photo = await uploadPhoto(fileEl.files[0]); }
+      catch(err){ toast("The photo could not be added. Posting your letter without it."); }
+    }
     try{
-      const rows = await sb("wall_notes", {method:"POST", body:JSON.stringify({to_name:to, from_name:from||null, body:text})});
+      const rows = await sb("wall_notes", {method:"POST", body:JSON.stringify({to_name:to, from_name:from||null, body:text, photo_url:note.photo||null})});
       if(rows && rows[0]) note.id = rows[0].id;
     }catch(e){}
   }
   db.notes.unshift(note); db.mine.push(note.id);
   saveLocal(db); render();
   e.target.reset();
+  document.getElementById("f-photo-preview").hidden = true;
   document.getElementById("note-"+note.id).scrollIntoView({block:"center"});
-  toast("Your note is on the wall");
+  toast("Your letter is on the wall");
   maybeOffer("Your note is on the wall now.");
 });
 
