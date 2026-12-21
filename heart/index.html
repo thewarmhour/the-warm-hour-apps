@@ -254,6 +254,25 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
     <a href="privacy.html">Privacy and safety</a>
     <a href="mailto:nwiffofficial@gmail.com">nwiffofficial@gmail.com</a>
   </div>
+
+<div style="text-align:center;padding:14px 0 4px">
+  <button id="app-refresh" type="button" style="background:none;border:none;color:inherit;opacity:.55;font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer">Refresh app</button>
+</div>
+<script>
+document.getElementById("app-refresh").addEventListener("click", async () => {
+  try {
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+    if (window.caches) {
+      const ks = await caches.keys();
+      await Promise.all(ks.map(k => caches.delete(k)));
+    }
+  } catch (e) {}
+  location.reload();
+});
+</script>
 </footer>
 
 <div class="prompt-card" id="offer-prompt" role="dialog" aria-label="Scripts offer">
