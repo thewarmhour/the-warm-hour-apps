@@ -1,5 +1,5 @@
 /* 好烦 — service worker. Cache-first app shell, offline friendly. */
-const CACHE = "heart-cn-v1";
+const CACHE = "heart-cn-v2";
 const SHELL = [
   ".",
   "index.html",

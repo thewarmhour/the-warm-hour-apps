@@ -131,7 +131,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   transform:rotate(24deg);background:rgba(201,58,34,.55);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .note .photo img{width:100%;display:block;border-radius:2px}
 .note .meta{font-size:11.5px;color:#A68B76;letter-spacing:.04em}
-.note .row{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:9px;border-top:1px dashed rgba(122,92,80,.35)}
+.note .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:9px;border-top:1px dashed rgba(122,92,80,.35)}
 .chip{border:1px solid rgba(122,92,80,.45);background:rgba(255,255,255,.55);border-radius:999px;padding:5px 12px;
   font-size:13px;cursor:pointer;color:var(--soft)}
 .chip:hover{border-color:var(--gold);color:var(--accent)}
@@ -206,6 +206,17 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
 .steps{margin:12px 0 0 20px;color:#7A5C50;font-size:15px}
 .steps li{margin:7px 0}
 .steps b{color:#3E2A23}
+/* ---------- Pay modal: payment opening soon ---------- */
+.pay-modal{position:fixed;inset:0;z-index:80;background:rgba(9,34,21,.74);display:flex;align-items:center;justify-content:center;
+  padding:18px;opacity:0;transition:opacity .25s ease}
+.pay-modal[hidden]{display:none}
+.pay-modal.open{opacity:1}
+.pay-card{position:relative;width:min(430px,100%);background:var(--card);color:var(--ink);
+  border:1px solid var(--gold);border-radius:16px;padding:24px 22px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.pay-card h3{margin:0 0 8px;font-size:20px;color:#3E2A23}
+.pay-card .pay-item{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;font-size:16px;color:var(--accent);margin:0 0 6px}
+.pay-card p{margin:0 0 14px;color:#7A5C50;font-size:15px;line-height:1.65}
+.pay-card .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:22px;color:var(--soft);cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -215,7 +226,7 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
     <a class="brand" href="./">想你</a>
     <nav>
       <a href="#leave">写一封信</a>
-      <a href="#keepsakes">把思念留下来</a>
+      <a href="#lamp">点一盏灯</a>
       <a href="#getapp">装进口袋</a>
       <a href="privacy.html">隐私</a>
       <a href="terms.html">条款</a>
@@ -258,7 +269,7 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
         <label for="f-age" style="margin:0">我已年满 18 岁，并同意公开贴出这封信。</label>
       </div>
       <button class="btn" type="submit">贴到墙上</button>
-      <p class="form-note">请不要写地址、电话号码，也不要放能认出孩子的照片。这面墙是公开的，任何人都能看到你留下的内容。</p>
+      <p class="form-note">不要写地址、电话号码，也不要放能认出孩子的照片。这面墙是公开的，你写下的每一个字，路过的人都能看到。</p>
     </form>
   </section>
 
@@ -266,7 +277,7 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
 <section id="getapp" aria-label="装进口袋">
   <div class="getapp-card">
     <h3>装进口袋，随时回来看</h3>
-    <p class="muted">不用去应用商店，也不用下载。添加一次，它就像一个小应用一样待在你的主屏幕上，点一下就回来。</p>
+    <p class="muted">不用下载，也不用去应用商店。存一次，它就待在你的手机桌面上。想他的时候，点一下就回来。</p>
     <p style="margin-top:12px"><button class="btn" id="install-btn-2" type="button" style="display:none">安装到主屏幕</button></p>
     <ol class="steps">
       <li><b>在微信里打开时：</b>点右上角 ···，可以分享到朋友圈，也可以选「在浏览器打开」后再存到主屏幕。</li>
@@ -275,27 +286,27 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
     </ol>
   </div>
 </section>
-<section id="keepsakes">
-    <h2 class="sec">把思念留下来</h2>
-    <p class="sub">有些信，想留得比一块屏幕久一点。下面这些，是我们一封一封亲手做的。所有付费项目均通过 Payhip 结账，支持 PayPal 付款。</p>
+<section id="lamp">
+    <h2 class="sec">为他点一盏灯</h2>
+    <p class="sub">信贴在墙上，是写给他的。灯和花，也是。一块钱都不到，让他知道，你来过。</p>
     <div class="keepsakes">
       <div class="keep">
-        <h3>你的信，做成纪念</h3>
-        <p>你在墙上留下的那封信，做成一份设计好的纪念 PDF，再附一张手机卡片版，24 小时内做好。</p>
-        <p class="price">$4.99</p>
-        <a class="btn small" href="https://payhip.com/b/J6Sha" target="_blank" rel="noopener">把它留下来</a>
+        <h3>点一盏长明灯</h3>
+        <p>在你的信旁边点一盏灯，亮 7 天，可以续。灯会一直显示在信的旁边。</p>
+        <p class="price">¥0.99</p>
+        <button class="btn small" type="button" data-pay-item="lamp" data-pay-name="点一盏长明灯" data-pay-price="¥0.99">点一盏灯</button>
       </div>
       <div class="keep">
-        <h3>最后一帧</h3>
-        <p>一份送给你们共同思念的人的集体纪念。把大家的话和照片收齐，我们把它们做成一件完整的作品。</p>
-        <p class="price">$14.99</p>
-        <a class="btn small" href="https://payhip.com/b/RpJm9" target="_blank" rel="noopener">一起做一份</a>
+        <h3>献一束花</h3>
+        <p>给任何一封信献花。花会留在那封信上，让写信的人知道，有人来过。</p>
+        <p class="price">¥0.99</p>
+        <button class="btn small" type="button" data-pay-item="flower" data-pay-name="献一束花" data-pay-price="¥0.99">献一束花</button>
       </div>
       <div class="keep">
-        <h3>只写给你的信</h3>
-        <p>如果一封短信不够：这是一封只为你、为你心里那个人写的私人定制信，写那些一直没能说出口的话。</p>
-        <p class="price">$19</p>
-        <a class="btn small" href="https://payhip.com/b/fQgHR" target="_blank" rel="noopener">写给我</a>
+        <h3>置顶一天</h3>
+        <p>让你的信排在墙的最前面，让他最有可能看见。</p>
+        <p class="price">¥1.99</p>
+        <button class="btn small" type="button" data-pay-item="pin" data-pay-name="置顶一天" data-pay-price="¥1.99">置顶一天</button>
       </div>
     </div>
   </section>
@@ -311,11 +322,11 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
   </div>
 </footer>
 
-<div class="prompt-card" id="offer-prompt" role="dialog" aria-label="纪念品推荐">
+<div class="prompt-card" id="offer-prompt" role="dialog" aria-label="点一盏灯">
   <button class="x" id="offer-x" aria-label="关闭">&times;</button>
-  <h3>把这封信永远留住</h3>
-  <p>墙，是这封信今天待的地方；纪念品，是它留下的方式：你的文字，做成一件可以保存、打印或送人的作品。</p>
-  <a class="btn small" href="https://payhip.com/b/J6Sha" target="_blank" rel="noopener">你的信，做成纪念 · $4.99</a>
+  <h3>为他点一盏灯</h3>
+  <p>信贴好了。再点一盏灯吧，亮 7 天。路过的人都会看见，这封信旁边，一直有光。</p>
+  <button class="btn small" type="button" data-pay-item="lamp" data-pay-name="点一盏长明灯" data-pay-price="¥0.99">点一盏长明灯 · ¥0.99</button>
 </div>
 
 <div class="prompt-card" id="install-prompt" role="dialog" aria-label="添加到主屏幕">
@@ -323,6 +334,16 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
   <h3>把墙带在身边</h3>
   <p id="install-text">把「想你」添加到主屏幕，想念涌上来的日子，墙就在那里。</p>
   <button class="btn small" id="install-btn">添加到主屏幕</button>
+</div>
+
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="支付" hidden>
+  <div class="pay-card">
+    <button class="x" id="pay-x" aria-label="关闭">&times;</button>
+    <h3>支付马上就来</h3>
+    <p class="pay-item" id="pay-item-line"></p>
+    <p>微信和支付宝支付正在开通中。开通后，点一下就能完成，不用想。现在先把心里的话写好，位置都为你留着。</p>
+    <button class="btn small" id="pay-ok" type="button">知道了</button>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -414,6 +435,8 @@ function render(){
         '<button class="chip heart'+(hearted?' hearted':'')+'" aria-label="送一颗心">♥ <span class="n">'+(n.hearts||0)+'</span></button>'+
         '<button class="chip cbtn">💬 <span class="n">'+n.comments.length+'</span></button>'+
         '<button class="chip share">分享</button>'+
+        '<button class="chip" data-pay-item="lamp" data-pay-name="点一盏长明灯" data-pay-price="¥0.99">点灯 ¥0.99</button>'+
+        '<button class="chip" data-pay-item="flower" data-pay-name="献一束花" data-pay-price="¥0.99">献花 ¥0.99</button>'+
         '<a class="report" href="mailto:'+REPORT_EMAIL+'?subject='+encodeURIComponent("举报「想你」上的一封信")+'&body='+encodeURIComponent("信的编号："+n.id+"\n写给："+n.to+"\n\n原因：\n")+'">举报</a>'+
       '</div>'+
       '<div class="comments">'+
@@ -539,6 +562,30 @@ function maybeOffer(){
 document.getElementById("offer-x").addEventListener("click", ()=>{
   document.getElementById("offer-prompt").classList.remove("show");
 });
+
+/* ---------- Pay modal: 微信/支付宝支付开通中，先占位，之后接真实支付 ---------- */
+const payModal = document.getElementById("pay-modal");
+const payItemLine = document.getElementById("pay-item-line");
+function openPay(btn){
+  const name = btn.getAttribute("data-pay-name")||"";
+  const price = btn.getAttribute("data-pay-price")||"";
+  payItemLine.textContent = (name && price) ? name+" · "+price : "";
+  payItemLine.style.display = payItemLine.textContent ? "" : "none";
+  document.getElementById("offer-prompt").classList.remove("show");
+  payModal.hidden = false;
+  requestAnimationFrame(()=>payModal.classList.add("open"));
+}
+function closePay(){
+  payModal.classList.remove("open");
+  payModal.hidden = true;
+}
+document.addEventListener("click", (e)=>{
+  const b = e.target.closest ? e.target.closest("[data-pay-item]") : null;
+  if(b) openPay(b);
+});
+document.getElementById("pay-x").addEventListener("click", closePay);
+document.getElementById("pay-ok").addEventListener("click", closePay);
+payModal.addEventListener("click", (e)=>{ if(e.target===payModal) closePay(); });
 
 /* ---------- Install hint: returning visitors, once only ---------- */
 (function(){

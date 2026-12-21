@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>好烦 | 说不出口，也没关系</title>
-<meta name="description" content="一个公开的情感讨论角。把纠结的问题写下来，听听别人怎么看，或者给别人的问题留几句话。不用注册。">
+<meta name="description" content="有些问题，问朋友怕被笑，问他怕吵架，憋在心里又难受。写在这里，不用真名，不用注册，一群过来人帮你看看。">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2A1E33">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -15,13 +15,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="好烦">
 <meta property="og:title" content="好烦 | 说不出口，也没关系">
-<meta property="og:description" content="一个公开的情感讨论角。说不出口的问题，可以先写在这里。匿名提问，好好回答。">
+<meta property="og:description" content="好烦的时候，来这里说说。说不出口的问题，写在这里，不用真名，一群过来人帮你看看。">
 <meta property="og:image" content="https://thewarmhour.github.io/the-warm-hour-apps/heart-cn/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="好烦 | 说不出口，也没关系">
-<meta name="twitter:description" content="一个公开的情感讨论角。说不出口的问题，可以先写在这里。匿名提问，好好回答。">
+<meta name="twitter:description" content="好烦的时候，来这里说说。说不出口的问题，写在这里，不用真名，一群过来人帮你看看。">
 <meta name="twitter:image" content="https://thewarmhour.github.io/the-warm-hour-apps/heart-cn/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,7 @@ input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;bo
 .q .meta{font-size:12px;color:#B08CA0;margin-top:10px}
 .q .tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-bottom:8px}
-.q .row{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(197,81,124,.3)}
+.q .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(197,81,124,.3)}
 .chip{border:1px solid rgba(138,114,132,.4);background:rgba(255,255,255,.65);border-radius:999px;padding:5px 12px;
   font-size:13px;cursor:pointer;color:#7A5A6E}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
@@ -117,6 +117,7 @@ input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;bo
   font-size:15px;color:#54404E}
 .reply:last-of-type{border-bottom:0}
 .reply .when{font-size:11px;color:#B08CA0}
+.reply .flower-btn{margin-top:6px;font-size:12px;padding:3px 11px}
 .rform{display:flex;gap:8px;margin-top:12px}
 .rform input{flex:1}
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
@@ -157,6 +158,17 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
 .steps{margin:12px 0 0 20px;color:#D9CFE8;font-size:15px}
 .steps li{margin:7px 0}
 .steps b{color:#FFF3F7}
+/* ---------- Pay modal: payment opening soon ---------- */
+.pay-modal{position:fixed;inset:0;z-index:80;background:rgba(20,10,28,.78);display:flex;align-items:center;justify-content:center;
+  padding:18px;opacity:0;transition:opacity .25s ease}
+.pay-modal[hidden]{display:none}
+.pay-modal.open{opacity:1}
+.pay-card{position:relative;width:min(430px,100%);background:var(--card);color:var(--ink);
+  border:1px solid var(--accent);border-radius:16px;padding:24px 22px;box-shadow:0 18px 44px rgba(10,5,18,.6)}
+.pay-card h3{margin:0 0 8px;font-size:20px;color:#2E1B29}
+.pay-card .pay-item{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;font-size:16px;color:var(--accent);margin:0 0 6px}
+.pay-card p{margin:0 0 14px;color:var(--soft);font-size:15px;line-height:1.65}
+.pay-card .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:22px;color:var(--soft);cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -167,7 +179,7 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
     <nav>
       <a href="#ask">提问</a>
       <a href="#conversations">讨论</a>
-      <a href="#words">现成的话</a>
+      <a href="#boost">置顶</a>
       <a href="#getapp">装进口袋</a>
       <a href="privacy.html">隐私</a>
       <button id="share-app" class="share-btn" type="button">分享</button>
@@ -177,24 +189,24 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
 
 <main>
   <div class="hero">
-    <p class="kicker">一个公开的情感讨论角</p>
+    <p class="kicker">好烦的时候，来这里说说</p>
     <h1>说不出口，<em>也没关系</em>。</h1>
-    <p>把纠结的问题写下来，大家一起帮你看看。不用注册，不用真名。</p>
+    <p>有些问题，问朋友怕被笑，问他怕吵架，憋在心里又难受。写在这里吧。不用真名，不用注册，一群过来人帮你看看。</p>
     <a class="btn" href="#ask">写下我的问题</a>
     <button class="btn" id="share-hero" type="button" style="background:transparent;border:1px solid var(--rose-soft);color:var(--rose-soft);box-shadow:none">分享</button>
   </div>
 
   <section id="conversations">
-    <h2 class="sec">最新的讨论</h2>
-    <p class="sub">都是实话实说的问题。回答的人，多半也走过类似的路。</p>
+    <h2 class="sec">大家正在聊的</h2>
+    <p class="sub">都是憋了很久才写下来的问题。回答的人，多半也走过一样的路。</p>
     <div id="list"></div>
-    <p class="empty" id="list-empty" hidden>还没有人提问。第一个问题，可以由你来问。</p>
+    <p class="empty" id="list-empty" hidden>还没有问题。心里那个问题，今晚就可以写下来。</p>
   </section>
 
   <section>
     <div class="article-teaser">
       <h3>好烦小站 · 专栏</h3>
-      <p><strong>怎么告诉对方：我还没准备好同居。</strong>你可以很爱现在的关系，也还没准备好交出自己的空间。这里教你怎么把话说清楚，又说得温和。</p>
+      <p><strong>怎么告诉对方：我还没准备好同居。</strong>爱他是真的，没准备好也是真的。这篇教你怎么把这句话说出口，还不伤人。</p>
       <a href="not-ready-to-move-in.html">读这篇 &rarr;</a>
     </div>
   </section>
@@ -218,7 +230,7 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
 <section id="getapp" aria-label="装进口袋">
   <div class="getapp-card">
     <h3>装进口袋，随时回来看</h3>
-    <p class="muted">不用去应用商店，也不用下载。添加一次，它就像一个小应用一样待在你的主屏幕上，点一下就回来。</p>
+    <p class="muted">不用下载，也不用去应用商店。存一次，它就待在你的手机桌面上。半夜睡不着、心里堵得慌的时候，点一下就回来。</p>
     <p style="margin-top:12px"><button class="btn" id="install-btn-2" type="button" style="display:none">安装到主屏幕</button></p>
     <ol class="steps">
       <li><b>在微信里打开时：</b>点右上角 ···，可以分享到朋友圈，也可以选「在浏览器打开」后再存到主屏幕。</li>
@@ -227,21 +239,21 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
     </ol>
   </div>
 </section>
-<section id="words">
-    <h2 class="sec">有些话，这里有现成的说法</h2>
-    <p class="sub">有些对话太重要，不能临场发挥。这些话，就是为那种时刻准备的。所有付费项目均通过 Payhip 结账，支持 PayPal 付款。</p>
+<section id="boost">
+    <h2 class="sec">让更多人看到</h2>
+    <p class="sub">问题写出来了，就别让它沉下去。一两块钱，让它排到最前面，也让说到你心里的那句话，被好好谢谢一次。</p>
     <div class="offers">
       <div class="offer">
-        <h3>难开口的话，这样说</h3>
-        <p>为那些让人害怕的对话准备的现成说法，句句诚实：还没准备好同居、需要一点空间、好好道歉、问出真相。</p>
-        <p class="price">$9</p>
-        <a class="btn small" href="https://payhip.com/b/M9p3X" target="_blank" rel="noopener">拿走这些话</a>
+        <h3>置顶加急</h3>
+        <p>把你的问题置顶 24 小时，排在最前面，先被大家看到。</p>
+        <p class="price">¥1.99</p>
+        <button class="btn small" type="button" data-pay-item="pin" data-pay-name="置顶加急" data-pay-price="¥1.99">置顶我的问题</button>
       </div>
       <div class="offer">
-        <h3>只写给你的信</h3>
-        <p>有些话只属于你一个人：一封按你的处境、为你心里那个人写的私人定制信，24 小时内写好。</p>
-        <p class="price">$19</p>
-        <a class="btn small" href="https://payhip.com/b/fQgHR" target="_blank" rel="noopener">写给我</a>
+        <h3>给好回答送花</h3>
+        <p>有一句话说到你心里了？送一朵花给它。花会开在那条回复旁边，是公开的谢谢。</p>
+        <p class="price">¥0.99</p>
+        <button class="btn small" type="button" data-pay-item="flower" data-pay-name="给好回答送花" data-pay-price="¥0.99">送一朵花</button>
       </div>
     </div>
   </section>
@@ -256,11 +268,11 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
   </div>
 </footer>
 
-<div class="prompt-card" id="offer-prompt" role="dialog" aria-label="话术推荐">
+<div class="prompt-card" id="offer-prompt" role="dialog" aria-label="置顶加急">
   <button class="x" id="offer-x" aria-label="关闭">&times;</button>
-  <h3>难的不是感受，是开口</h3>
-  <p>你已经知道自己的感受了。这些现成的话帮你说出口：那些在心里排练过无数遍、真到面前却卡住的对话。</p>
-  <a class="btn small" href="https://payhip.com/b/M9p3X" target="_blank" rel="noopener">难开口的话，这样说 · $9</a>
+  <h3>别让你的问题沉下去</h3>
+  <p>置顶 24 小时，排在最前面，先被大家看到。心里的话，早点有人回应，心里就早点松一点。</p>
+  <button class="btn small" type="button" data-pay-item="pin" data-pay-name="置顶加急" data-pay-price="¥1.99">置顶加急 · ¥1.99</button>
 </div>
 
 <div class="prompt-card" id="install-prompt" role="dialog" aria-label="添加到主屏幕">
@@ -268,6 +280,16 @@ footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
   <h3>把这个角落带在身边</h3>
   <p id="install-text">把「好烦」添加到主屏幕，凌晨一点睡不着的时候，它也在这里。</p>
   <button class="btn small" id="install-btn">添加到主屏幕</button>
+</div>
+
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="支付" hidden>
+  <div class="pay-card">
+    <button class="x" id="pay-x" aria-label="关闭">&times;</button>
+    <h3>支付马上就来</h3>
+    <p class="pay-item" id="pay-item-line"></p>
+    <p>微信和支付宝支付正在开通中。开通后，点一下就能完成，不用想。现在先把心里的话写好，位置都为你留着。</p>
+    <button class="btn small" id="pay-ok" type="button">知道了</button>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -349,10 +371,11 @@ function render(){
       '<div class="row">'+
         '<button class="chip rbtn">💬 <span class="n">'+q.replies.length+'</span> 条回复</button>'+
         '<button class="chip share">分享</button>'+
+        '<button class="chip" data-pay-item="pin" data-pay-name="置顶加急" data-pay-price="¥1.99">置顶 ¥1.99</button>'+
         '<a class="report" href="mailto:'+REPORT_EMAIL+'?subject='+encodeURIComponent("举报好烦上的一条帖子")+'&body='+encodeURIComponent("帖子编号："+q.id+"\n标题："+q.title+"\n\n原因：\n")+'">举报</a>'+
       '</div>'+
       '<div class="replies">'+
-        q.replies.map(r=>'<div class="reply">'+esc(r.text)+' <span class="when">· '+when(r.ts)+'</span></div>').join("")+
+        q.replies.map(r=>'<div class="reply"><div>'+esc(r.text)+' <span class="when">· '+when(r.ts)+'</span></div><button class="chip flower-btn" type="button" data-pay-item="flower" data-pay-name="给好回答送花" data-pay-price="¥0.99">送花 ¥0.99</button></div>').join("")+
         '<form class="rform"><input type="text" maxlength="600" placeholder="像朋友一样，实话实说…" aria-label="写回复"><button class="chip" type="submit">回复</button></form>'+
       '</div>';
     const rbox = card.querySelector(".replies");
@@ -397,7 +420,7 @@ async function shareQ(q){
 }
 async function shareHeart(){
   const data = { title:"好烦 | 说不出口，也没关系",
-    text:"一个公开的情感讨论角。说不出口的问题，可以先写在这里。匿名提问，好好回答。",
+    text:"好烦的时候，来这里说说。说不出口的问题，写在这里，不用真名，一群过来人帮你看看。",
     url: location.href.split("#")[0] };
   if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(data.url); toast("链接已复制，粘贴到任何地方就能分享。"); }
@@ -424,7 +447,7 @@ document.getElementById("ask-form").addEventListener("submit", async (e)=>{
   saveLocal(db); render();
   e.target.reset();
   document.getElementById("q-"+q.id).scrollIntoView({block:"center"});
-  toast("你的问题发出去了");
+  toast("发出去了，会有人来帮你看看的");
   maybeOffer();
 });
 
@@ -437,6 +460,30 @@ function maybeOffer(){
 document.getElementById("offer-x").addEventListener("click", ()=>{
   document.getElementById("offer-prompt").classList.remove("show");
 });
+
+/* ---------- Pay modal: 微信/支付宝支付开通中，先占位，之后接真实支付 ---------- */
+const payModal = document.getElementById("pay-modal");
+const payItemLine = document.getElementById("pay-item-line");
+function openPay(btn){
+  const name = btn.getAttribute("data-pay-name")||"";
+  const price = btn.getAttribute("data-pay-price")||"";
+  payItemLine.textContent = (name && price) ? name+" · "+price : "";
+  payItemLine.style.display = payItemLine.textContent ? "" : "none";
+  document.getElementById("offer-prompt").classList.remove("show");
+  payModal.hidden = false;
+  requestAnimationFrame(()=>payModal.classList.add("open"));
+}
+function closePay(){
+  payModal.classList.remove("open");
+  payModal.hidden = true;
+}
+document.addEventListener("click", (e)=>{
+  const b = e.target.closest ? e.target.closest("[data-pay-item]") : null;
+  if(b) openPay(b);
+});
+document.getElementById("pay-x").addEventListener("click", closePay);
+document.getElementById("pay-ok").addEventListener("click", closePay);
+payModal.addEventListener("click", (e)=>{ if(e.target===payModal) closePay(); });
 
 /* ---------- Install hint: returning visitors, once only ---------- */
 (function(){
