@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>想你 | 写给想念的人</title>
-<meta name="description" content="一面留给思念的公共墙。把话写给那个你想念的人，看看别人留下的信，也可以把最重要的一封做成纪念留下来。">
+<meta name="description" content="有些人再也见不到了，有些话再也没机会当面说。把想说的话写下来，贴在这面墙上，留给那个你想念的人。">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0E3524">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -15,13 +15,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="想你">
 <meta property="og:title" content="想你 | 写给想念的人">
-<meta property="og:description" content="一面留给思念的公共墙。把没说出口的话，写给那个你想念的人。">
+<meta property="og:description" content="有些话，只能说给这面墙听。把没说出口的话，写给那个你一直放在心上的人。">
 <meta property="og:image" content="https://thewarmhour.github.io/the-warm-hour-apps/wall-cn/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="想你 | 写给想念的人">
-<meta name="twitter:description" content="一面留给思念的公共墙。把没说出口的话，写给那个你想念的人。">
+<meta name="twitter:description" content="有些话，只能说给这面墙听。把没说出口的话，写给那个你一直放在心上的人。">
 <meta name="twitter:image" content="https://thewarmhour.github.io/the-warm-hour-apps/wall-cn/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,9 +226,9 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
 
 <main>
   <div class="hero">
-    <p class="kicker">一面留给思念的公共墙</p>
+    <p class="kicker">有些话，只能说给这面墙听</p>
     <h1>你在想念谁？</h1>
-    <p>有些话，当面说不出口。写下来，贴在这面墙上。可以署名，也可以匿名。它会留在这里。</p>
+    <p>有些人再也见不到了，有些话再也没机会当面说了。那个号码还存在手机里，只是再也打不通了。把想说的话写下来，贴在这面墙上。他也许看得到，也许看不到。但这句话，会留在这个世界上。</p>
     <a class="btn" href="#leave">写一封信</a>
     <button class="btn ghost" id="share-hero" type="button">分享这面墙</button>
   </div>
@@ -237,19 +237,19 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
     <h2 class="sec">这面墙</h2>
     <p class="sub">每一封信背后，都是一个放不下的人。</p>
     <div class="wall" id="wall"></div>
-    <p class="empty" id="wall-empty" hidden>这面墙在等第一封信。也许，就是你的这一封。</p>
+    <p class="empty" id="wall-empty" hidden>还没有人贴信。也许第一封，就是你写给他的那封。</p>
   </section>
 
   <section id="leave">
     <h2 class="sec">写一封信</h2>
-    <p class="sub">免费发布，写好就会立刻以一封信的样子出现在墙上。只写你愿意公开的话。<a href="leave-a-note.html">不知道写什么？</a></p>
+    <p class="sub">不用想好怎么说。心里什么样，就写什么样。写好就会贴上墙，所有人都能看到，所以只写你愿意公开的话。<a href="leave-a-note.html">不知道写什么？</a></p>
     <form class="note-form" id="note-form">
       <label for="f-to">写给</label>
       <input type="text" id="f-to" maxlength="60" placeholder="妈妈、外公、老朋友、我家的小狗…" required>
-      <label for="f-msg">你的信</label>
+      <label for="f-msg">想说的话</label>
       <textarea id="f-msg" maxlength="500" placeholder="一件你一直记得的小事，或者一句一直没说出口的话。" required></textarea>
-      <label for="f-from">落款（可选）</label>
-      <input type="text" id="f-from" maxlength="60" placeholder="你的名字，也可以留空">
+      <label for="f-from">署名（可选）</label>
+      <input type="text" id="f-from" maxlength="60" placeholder="你的名字，不写也行">
       <label for="f-photo">加一张照片（可选，会挂在信的旁边）</label>
       <input type="file" id="f-photo" accept="image/jpeg,image/png,image/webp">
       <img id="f-photo-preview" alt="" hidden>
@@ -277,7 +277,7 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
 </section>
 <section id="keepsakes">
     <h2 class="sec">把思念留下来</h2>
-    <p class="sub">有些信，值得比一块屏幕留得更久。下面这些由我们一封一封亲手做成纪念品，送到你手里。所有付费项目均通过 Payhip 结账，支持 PayPal 付款。</p>
+    <p class="sub">有些信，想留得比一块屏幕久一点。下面这些，是我们一封一封亲手做的。所有付费项目均通过 Payhip 结账，支持 PayPal 付款。</p>
     <div class="keepsakes">
       <div class="keep">
         <h3>你的信，做成纪念</h3>
@@ -469,7 +469,7 @@ async function shareNote(n){
 }
 async function shareWall(){
   const data = { title:"想你 | 写给想念的人",
-    text:"一面留给思念的公共墙。把没说出口的话，写给那个你一直放在心上的人。",
+    text:"有些话，只能说给这面墙听。把没说出口的话，写给那个你一直放在心上的人。",
     url: location.href.split("#")[0] };
   if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(data.url); toast("链接已复制，粘贴到任何地方就能分享。"); }
@@ -526,7 +526,7 @@ document.getElementById("note-form").addEventListener("submit", async (e)=>{
   e.target.reset();
   document.getElementById("f-photo-preview").hidden = true;
   document.getElementById("note-"+note.id).scrollIntoView({block:"center"});
-  toast("你的信已经贴到墙上了");
+  toast("贴好了，会一直在这里");
   maybeOffer();
 });
 
