@@ -1,5 +1,5 @@
 /* Heart in Draft — service worker. Cache-first app shell, offline friendly. */
-const CACHE = "heart-draft-v1";
+const CACHE = "heart-draft-v2";
 const SHELL = [
   ".",
   "index.html",

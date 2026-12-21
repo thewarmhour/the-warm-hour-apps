@@ -211,36 +211,17 @@ footer{border-top:1px solid var(--line);margin-top:56px}
 const CONFIG = { SUPABASE_URL: "https://oislmikvmmimkjtchrkb.supabase.co", SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pc2xtaWt2bW1pbWtqdGNocmtiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTA3MDIsImV4cCI6MjExMzQyNjcwMn0.IsUP5z97tp40q-ZvF__xMt7YZGSmdCi76Aj7xufHHzQ" };
 const SHARED = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
 const REPORT_EMAIL = "luckynadia.contact@gmail.com";
-const LS_KEY = "heart-draft-v1";
+const LS_KEY = "heart-draft-v2";
 
-const SEED = [
-  { id:"seed1", title:"My girlfriend doesn't believe anything I explain",
-    body:"Every time something small happens, like a coworker texting me about a shift swap, my girlfriend assumes the worst. I explain, and the more I explain, the less she believes me. I love her and I am running out of words. What am I doing wrong?",
-    name:"Anonymous", ts: Date.now()-86400000*5, seed:false,
-    replies:[
-      { text:"Explaining more rarely fixes this. The issue usually isn't the explanation, it's that she doesn't feel chosen and safe. Ask her what she actually needs to see, not just hear. Then decide if you can give it consistently.", ts: Date.now()-86400000*4 },
-      { text:"Also worth asking, gently: has someone lied to her before? People often argue with the last person who hurt them, using your face. That doesn't make it your fault. It does change what the conversation is really about.", ts: Date.now()-86400000*3 }
-    ]},
-  { id:"seed2", title:"He loves me, but never talks about the future",
-    body:"Together two years. He says he loves me, and I believe him, but any mention of next year, moving in, or marriage makes him change the subject. Do I ask directly, or am I supposed to just wait?",
-    name:"A fictional example from the Heart in Draft team", ts: Date.now()-86400000*3, seed:true,
-    replies:[
-      { text:"Ask directly. Waiting quietly doesn't protect the relationship, it just spends your years. A clear question deserves a clear answer, and \u201CI don't know yet\u201D is also an answer you can plan around.", ts: Date.now()-86400000*2 }
-    ]},
-  { id:"seed3", title:"My partner wants to move in. I love them. I'm not ready",
-    body:"It feels like saying \u201Cnot yet\u201D will sound like \u201Cnot ever\u201D. How do I tell them I need more time without it turning into a verdict on us?",
-    name:"A fictional example from the Heart in Draft team", ts: Date.now()-86400000*2, seed:true,
-    replies:[
-      { text:"Say what you're saying no to: the timing, not the person. We wrote a whole piece on this one, it's linked on this page. The short version: be plain early, before the sofa shopping starts.", ts: Date.now()-86400000*1 }
-    ]}
-];
+/* No seed questions. The forum shows only real questions from the shared
+   database, or an honest empty state. Fake content is never displayed. */
 
 function loadLocal(){
   try{
     const raw = localStorage.getItem(LS_KEY);
     if(raw){ const d = JSON.parse(raw); if(Array.isArray(d.questions)) return d; }
   }catch(e){}
-  return { questions: SEED.slice(), mine: [] };
+  return { questions: [], mine: [] };
 }
 function saveLocal(d){ try{ localStorage.setItem(LS_KEY, JSON.stringify(d)); }catch(e){} }
 let db = loadLocal();
@@ -407,9 +388,8 @@ function toast(msg){
 (async function(){
   if(SHARED){
     try{
-      const shared = await loadShared();
-      if(shared.length) db.questions = shared;
-    }catch(e){}
+      db.questions = await loadShared();
+    }catch(e){ db.questions = []; toast("The forum could not be reached just now. Please try again in a moment."); }
   }
   render();
 })();

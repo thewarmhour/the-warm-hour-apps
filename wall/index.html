@@ -219,24 +219,10 @@ footer{border-top:1px solid var(--line);margin-top:56px}
 const CONFIG = { SUPABASE_URL: "https://oislmikvmmimkjtchrkb.supabase.co", SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pc2xtaWt2bW1pbWtqdGNocmtiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTA3MDIsImV4cCI6MjExMzQyNjcwMn0.IsUP5z97tp40q-ZvF__xMt7YZGSmdCi76Aj7xufHHzQ" };
 const SHARED = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
 const REPORT_EMAIL = "luckynadia.contact@gmail.com";
-const LS_KEY = "tsim-wall-v1";
+const LS_KEY = "tsim-wall-v2";
 
-const SEED = [
-  { id:"seed1", to:"Mom", from:"Your daughter",
-    text:"I still set the table for four at New Year. Your seat stays empty, but your soup finally tastes right when I make it. I miss you most on the ordinary days.",
-    ts: Date.now()-86400000*6, hearts:24,
-    comments:[{text:"The ordinary days are the hardest. Thank you for this.", ts:Date.now()-86400000*5}] },
-  { id:"seed2", to:"Grandpa", from:"Little Bean",
-    text:"The radio still sits on your porch and nobody touches the dial. Every song it plays, I hear your whistle underneath it.",
-    ts: Date.now()-86400000*4, hearts:17, comments:[] },
-  { id:"seed3", to:"Daisy, our dog", from:"Your person",
-    text:"Your bowl is still by the door. I know I should put it away. Some mornings I still listen for your paws on the floor before I remember.",
-    ts: Date.now()-86400000*3, hearts:31,
-    comments:[{text:"She knew she was loved. That stays.", ts:Date.now()-86400000*2}] },
-  { id:"seed4", to:"My best friend, far away", from:"Me",
-    text:"We said we'd never drift, and life did it quietly anyway. I still save you the last bite of every good meal, in my head. I hope you're well.",
-    ts: Date.now()-86400000*1, hearts:9, comments:[] }
-];
+/* No seed notes. The wall shows only real notes from the shared database,
+   or an honest empty state. Fake content is never displayed. */
 
 /* ---------- Store: localStorage now, Supabase REST when configured ---------- */
 function loadLocal(){
@@ -244,7 +230,7 @@ function loadLocal(){
     const raw = localStorage.getItem(LS_KEY);
     if(raw){ const d = JSON.parse(raw); if(Array.isArray(d.notes)) return d; }
   }catch(e){}
-  return { notes: SEED.slice(), hearted: [], mine: [] };
+  return { notes: [], hearted: [], mine: [] };
 }
 function saveLocal(d){ try{ localStorage.setItem(LS_KEY, JSON.stringify(d)); }catch(e){} }
 let db = loadLocal();
@@ -421,9 +407,8 @@ function toast(msg){
 (async function(){
   if(SHARED){
     try{
-      const shared = await loadShared();
-      if(shared.length) db.notes = shared;
-    }catch(e){ /* fall back to local seeds silently */ }
+      db.notes = await loadShared();
+    }catch(e){ db.notes = []; toast("The wall could not be reached just now. Please try again in a moment."); }
   }
   render();
 })();
