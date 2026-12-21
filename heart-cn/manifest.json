@@ -1,0 +1,32 @@
+{
+  "background_color": "#251B30",
+  "description": "一个公开的情感讨论角。说不出口的问题，可以先写在这里。匿名提问，好好回答。",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": ".",
+  "name": "好烦",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "好烦",
+  "start_url": ".",
+  "theme_color": "#2A1E33"
+}

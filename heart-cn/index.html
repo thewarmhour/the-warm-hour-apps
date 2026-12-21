@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>好烦 | 说不出口，也没关系</title>
+<meta name="description" content="一个公开的情感讨论角。把纠结的问题写下来，听听别人怎么看，或者给别人的问题留几句话。不用注册。">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2A1E33">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好烦">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="好烦">
+<meta property="og:title" content="好烦 | 说不出口，也没关系">
+<meta property="og:description" content="一个公开的情感讨论角。说不出口的问题，可以先写在这里。匿名提问，好好回答。">
+<meta property="og:image" content="https://thewarmhour.github.io/the-warm-hour-apps/heart-cn/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="好烦 | 说不出口，也没关系">
+<meta name="twitter:description" content="一个公开的情感讨论角。说不出口的问题，可以先写在这里。匿名提问，好好回答。">
+<meta name="twitter:image" content="https://thewarmhour.github.io/the-warm-hour-apps/heart-cn/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#251B30; --desk:#2C2039; --card:#FBF4F1; --ink:#33222E; --soft:#8A7284;
+  --accent:#C2517C; --accent2:#A83A63; --rose-soft:#E58CA9; --lav:#9B8BD0; --lav-soft:#C4B2D6;
+  --line:#EBD8DC; --paper-line:rgba(155,139,208,.16);
+  --shadow:0 14px 30px rgba(10,5,18,.45), 0 3px 8px rgba(10,5,18,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#EFE7F2;
+  background:
+    radial-gradient(120% 55% at 50% -5%, #3D2B52 0%, rgba(61,43,82,0) 60%),
+    radial-gradient(rgba(229,140,169,.06) 1px, transparent 1.5px),
+    linear-gradient(180deg,#2A1E38 0%, #251B30 45%, #1D1425 100%);
+  background-size:auto,26px 26px,auto;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;font-weight:700}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:rgba(29,20,37,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(155,139,208,.22)}
+.hwrap{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hwrap img{width:34px;height:34px;border-radius:9px}
+.hwrap .brand{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;font-style:italic;font-size:19px;color:#F5EDF7;text-decoration:none}
+.hwrap nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+.hwrap nav a{color:var(--lav-soft);text-decoration:none}
+.hwrap nav a:hover{color:var(--rose-soft)}
+.share-btn{border:1px solid var(--accent);background:linear-gradient(135deg,#D96C8A,#B84A6E);color:#FFF5F8;
+  border-radius:999px;padding:6px 15px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.share-btn:hover{background:linear-gradient(135deg,#E07B9B,#C2517C)}
+main{max-width:860px;margin:0 auto;padding:0 16px 64px}
+.hero{text-align:center;padding:52px 8px 10px;position:relative}
+.hero::after{content:"";position:absolute;left:50%;top:6px;transform:translateX(-50%);width:340px;height:340px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 84C22 62 12 44 12 30 12 17 21 9 32 9c8 0 15 4 18 11C53 13 60 9 68 9c11 0 20 8 20 21 0 14-10 32-38 54z' fill='none' stroke='%23E58CA9' stroke-opacity='.20' stroke-width='1.4'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.hero .kicker{letter-spacing:.24em;font-size:11px;color:var(--rose-soft);text-transform:uppercase;margin:0 0 12px}
+.hero h1{font-size:clamp(34px,6.5vw,50px);margin:0 0 12px;line-height:1.12;color:#FBF6FC}
+.hero h1 em{color:var(--rose-soft)}
+.hero p{color:var(--lav-soft);max-width:540px;margin:0 auto 22px;font-size:17px}
+.btn{display:inline-block;background:linear-gradient(135deg,#D96C8A,#B84A6E);color:#FFF5F8;border:0;border-radius:999px;
+  padding:12px 26px;font-size:16px;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px rgba(184,74,110,.4)}
+.btn:hover{background:linear-gradient(135deg,#E07B9B,#C2517C)}
+.btn.small{padding:8px 18px;font-size:14px}
+section{margin-top:46px}
+h2.sec{font-size:25px;margin:0 0 6px;color:#F5EDF7}
+p.sub{color:var(--lav-soft);margin:0 0 18px}
+form.ask-form{position:relative;color:var(--ink);
+  background:
+    repeating-linear-gradient(180deg, #FBF4F1 0 27px, var(--paper-line) 27px, var(--paper-line) 28px),
+    #FBF4F1;
+  border-radius:6px;padding:24px 22px;box-shadow:var(--shadow)}
+form.ask-form::before{content:"";position:absolute;top:-12px;left:50%;width:100px;height:25px;
+  transform:translateX(-50%) rotate(-2deg);
+  background:repeating-linear-gradient(45deg, rgba(155,139,208,.5) 0 8px, rgba(155,139,208,.36) 8px 16px);
+  box-shadow:0 2px 4px rgba(10,5,18,.3)}
+label{display:block;font-size:13px;color:var(--soft);margin:14px 0 5px}
+label:first-child{margin-top:0}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;font:inherit;background:rgba(255,255,255,.8);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.form-note{font-size:13px;color:var(--soft);margin-top:12px}
+/* ---------- Each question is a draft page on the night desk ---------- */
+.q{position:relative;color:var(--ink);
+  background:
+    repeating-linear-gradient(180deg, #FBF4F1 0 27px, var(--paper-line) 27px, var(--paper-line) 28px),
+    #FBF4F1;
+  border-radius:5px;padding:22px 22px 16px;
+  box-shadow:var(--shadow);margin-bottom:22px}
+.q:nth-child(odd){transform:rotate(-.35deg)}
+.q:nth-child(even){transform:rotate(.3deg)}
+.q.flash{outline:2px solid var(--rose-soft)}
+.q .draft-stamp{position:absolute;top:13px;right:15px;font-family:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi",cursive;font-size:19px;font-weight:700;
+  color:rgba(197,81,124,.8);border:1.6px solid rgba(197,81,124,.55);border-radius:50%/58%;
+  padding:0 12px 2px;transform:rotate(7deg);pointer-events:none;background:rgba(251,244,241,.6)}
+.q h3{margin:0 0 8px;font-size:21.5px;line-height:1.3;padding-right:104px;color:#2E1B29}
+.q .body{white-space:pre-wrap;word-wrap:break-word;color:#54404E;line-height:1.62}
+.q .meta{font-size:12px;color:#B08CA0;margin-top:10px}
+.q .tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.q .row{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(197,81,124,.3)}
+.chip{border:1px solid rgba(138,114,132,.4);background:rgba(255,255,255,.65);border-radius:999px;padding:5px 12px;
+  font-size:13px;cursor:pointer;color:#7A5A6E}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.report{margin-left:auto;font-size:12px;color:#B08CA0;text-decoration:none}
+.report:hover{color:var(--accent)}
+.replies{display:none;border-top:1px dashed rgba(197,81,124,.3);margin-top:12px;padding-top:8px}
+.replies.open{display:block}
+.reply{padding:9px 0 9px 13px;border-left:2.5px solid rgba(197,81,124,.4);margin:8px 0 8px 2px;
+  font-size:15px;color:#54404E}
+.reply:last-of-type{border-bottom:0}
+.reply .when{font-size:11px;color:#B08CA0}
+.rform{display:flex;gap:8px;margin-top:12px}
+.rform input{flex:1}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.offer{background:linear-gradient(180deg,#372A4E,#2A1E3C);border:1px solid rgba(155,139,208,.35);
+  border-radius:16px;padding:20px;box-shadow:0 12px 26px rgba(10,5,18,.4);color:#EFE7F2}
+.offer h3{margin:0 0 6px;font-size:19px;color:#FBF6FC}
+.offer p{color:var(--lav-soft);font-size:14px;margin:0 0 12px}
+.offer .price{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;font-size:22px;color:var(--rose-soft);margin:0 0 12px}
+.article-teaser{background:linear-gradient(180deg,#372A4E,#2A1E3C);border:1px solid rgba(155,139,208,.35);
+  border-radius:16px;padding:20px;box-shadow:0 12px 26px rgba(10,5,18,.4);color:#EFE7F2}
+.article-teaser h3{margin:0 0 6px;font-size:19px;color:#FBF6FC}
+.article-teaser p{color:var(--lav-soft);font-size:14px;margin:0 0 10px}
+.prompt-card{position:fixed;left:50%;transform:translate(-50%,140%);bottom:16px;z-index:40;
+  width:min(520px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--accent);
+  border-radius:16px;box-shadow:0 14px 38px rgba(10,5,18,.55);padding:18px 20px;transition:transform .35s ease}
+.prompt-card.show{transform:translate(-50%,0)}
+.prompt-card h3{margin:0 0 4px;font-size:18px}
+.prompt-card p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.prompt-card .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:20px;color:var(--soft);cursor:pointer;line-height:1}
+.empty{color:var(--lav-soft);text-align:center;padding:26px 0;
+  font-family:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi",cursive;font-size:24px}
+footer{border-top:1px solid rgba(155,139,208,.22);margin-top:56px}
+.fwrap{max-width:860px;margin:0 auto;padding:22px 16px 34px;color:var(--lav-soft);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.fwrap a{color:var(--lav-soft)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#B84A6E;
+  color:#FFF5F8;padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;transition:transform .3s;box-shadow:0 8px 22px rgba(10,5,18,.4)}
+.toast.show{transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .brand{white-space:nowrap;flex-shrink:0}
+  .hwrap nav{gap:11px;flex-wrap:wrap;justify-content:flex-end}
+  .hwrap nav a{font-size:13px}
+}
+
+.getapp-card{background:linear-gradient(160deg,#38264A,#2C1E3C);border:1px solid #4A3560;border-radius:16px;padding:22px 20px;box-shadow:0 10px 26px rgba(10,5,18,.35)}
+.getapp-card h3{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;font-size:21px;color:#F5EDF7;margin-bottom:6px}
+.getapp-card .muted{color:var(--lav)}
+.steps{margin:12px 0 0 20px;color:#D9CFE8;font-size:15px}
+.steps li{margin:7px 0}
+.steps b{color:#FFF3F7}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <img src="icons/icon-192.png" alt="">
+    <a class="brand" href="./">好烦</a>
+    <nav>
+      <a href="#ask">提问</a>
+      <a href="#conversations">讨论</a>
+      <a href="#words">现成的话</a>
+      <a href="#getapp">装进口袋</a>
+      <a href="privacy.html">隐私</a>
+      <button id="share-app" class="share-btn" type="button">分享</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <p class="kicker">一个公开的情感讨论角</p>
+    <h1>说不出口，<em>也没关系</em>。</h1>
+    <p>把纠结的问题写下来，大家一起帮你看看。不用注册，不用真名。</p>
+    <a class="btn" href="#ask">写下我的问题</a>
+    <button class="btn" id="share-hero" type="button" style="background:transparent;border:1px solid var(--rose-soft);color:var(--rose-soft);box-shadow:none">分享</button>
+  </div>
+
+  <section id="conversations">
+    <h2 class="sec">最新的讨论</h2>
+    <p class="sub">都是实话实说的问题。回答的人，多半也走过类似的路。</p>
+    <div id="list"></div>
+    <p class="empty" id="list-empty" hidden>还没有人提问。第一个问题，可以由你来问。</p>
+  </section>
+
+  <section>
+    <div class="article-teaser">
+      <h3>好烦小站 · 专栏</h3>
+      <p><strong>怎么告诉对方：我还没准备好同居。</strong>你可以很爱现在的关系，也还没准备好交出自己的空间。这里教你怎么把话说清楚，又说得温和。</p>
+      <a href="not-ready-to-move-in.html">读这篇 &rarr;</a>
+    </div>
+  </section>
+
+  <section id="ask">
+    <h2 class="sec">写下你的问题</h2>
+    <p class="sub">公开提问，不用注册。不要写真实姓名，也不要写能认出任何人的信息。</p>
+    <form class="ask-form" id="ask-form">
+      <label for="q-title">用一句话说你的问题</label>
+      <input type="text" id="q-title" maxlength="120" placeholder="他说他爱我，可是…" required>
+      <label for="q-body">事情是这样的</label>
+      <textarea id="q-body" maxlength="1500" placeholder="就像半夜跟朋友说心里话那样写。" required></textarea>
+      <label for="q-name">发帖用的名字（可选，随便起一个）</label>
+      <input type="text" id="q-name" maxlength="40" placeholder="匿名">
+      <div style="margin-top:18px"><button class="btn" type="submit">把问题发出去</button></div>
+      <p class="form-note">这里是大家互相支招的地方，不是专业的心理咨询。如果你正处在危险或危机中，请先联系当地紧急服务或心理援助热线。</p>
+    </form>
+  </section>
+
+  
+<section id="getapp" aria-label="装进口袋">
+  <div class="getapp-card">
+    <h3>装进口袋，随时回来看</h3>
+    <p class="muted">不用去应用商店，也不用下载。添加一次，它就像一个小应用一样待在你的主屏幕上，点一下就回来。</p>
+    <p style="margin-top:12px"><button class="btn" id="install-btn-2" type="button" style="display:none">安装到主屏幕</button></p>
+    <ol class="steps">
+      <li><b>在微信里打开时：</b>点右上角 ···，可以分享到朋友圈，也可以选「在浏览器打开」后再存到主屏幕。</li>
+      <li><b>iPhone 用 Safari 打开：</b>点分享键，选「添加到主屏幕」；找不到时，先在分享面板底部 Edit Actions 里把它加出来。</li>
+      <li><b>安卓手机：</b>用浏览器菜单里的「添加到主屏幕」。</li>
+    </ol>
+  </div>
+</section>
+<section id="words">
+    <h2 class="sec">有些话，这里有现成的说法</h2>
+    <p class="sub">有些对话太重要，不能临场发挥。这些话，就是为那种时刻准备的。所有付费项目均通过 Payhip 结账，支持 PayPal 付款。</p>
+    <div class="offers">
+      <div class="offer">
+        <h3>难开口的话，这样说</h3>
+        <p>为那些让人害怕的对话准备的现成说法，句句诚实：还没准备好同居、需要一点空间、好好道歉、问出真相。</p>
+        <p class="price">$9</p>
+        <a class="btn small" href="https://payhip.com/b/M9p3X" target="_blank" rel="noopener">拿走这些话</a>
+      </div>
+      <div class="offer">
+        <h3>只写给你的信</h3>
+        <p>有些话只属于你一个人：一封按你的处境、为你心里那个人写的私人定制信，24 小时内写好。</p>
+        <p class="price">$19</p>
+        <a class="btn small" href="https://payhip.com/b/fQgHR" target="_blank" rel="noopener">写给我</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="fwrap">
+    <span>好烦 · 属于 The Warm Hour</span>
+    <a href="not-ready-to-move-in.html">文章：还没准备好同居</a>
+    <a href="privacy.html">隐私与安全</a>
+    <a href="mailto:nwiffofficial@gmail.com">nwiffofficial@gmail.com</a>
+  </div>
+</footer>
+
+<div class="prompt-card" id="offer-prompt" role="dialog" aria-label="话术推荐">
+  <button class="x" id="offer-x" aria-label="关闭">&times;</button>
+  <h3>难的不是感受，是开口</h3>
+  <p>你已经知道自己的感受了。这些现成的话帮你说出口：那些在心里排练过无数遍、真到面前却卡住的对话。</p>
+  <a class="btn small" href="https://payhip.com/b/M9p3X" target="_blank" rel="noopener">难开口的话，这样说 · $9</a>
+</div>
+
+<div class="prompt-card" id="install-prompt" role="dialog" aria-label="添加到主屏幕">
+  <button class="x" id="install-x" aria-label="Dismiss">&times;</button>
+  <h3>把这个角落带在身边</h3>
+  <p id="install-text">把「好烦」添加到主屏幕，凌晨一点睡不着的时候，它也在这里。</p>
+  <button class="btn small" id="install-btn">添加到主屏幕</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- Config: fill these two values to switch from this-device storage
+   to the shared Supabase forum. See ../supabase-schema.sql. ---------- */
+const CONFIG = { SUPABASE_URL: "https://oislmikvmmimkjtchrkb.supabase.co", SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pc2xtaWt2bW1pbWtqdGNocmtiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTA3MDIsImV4cCI6MjExMzQyNjcwMn0.IsUP5z97tp40q-ZvF__xMt7YZGSmdCi76Aj7xufHHzQ" };
+const SHARED = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+const REPORT_EMAIL = "luckynadia.contact@gmail.com";
+const LS_KEY = "heart-cn-v1";
+const BLOCKED_WORDS = ["广告","代购","兼职","刷单","博彩","赌博","贷款","出售","加微信","VX","微信号","qq号","色情","约炮"];
+const BLOCKED_TOAST = "这段文字先留在了草稿里，换个说法再试试。";
+function blockedText(){
+  for(const t of arguments){ if(!t) continue; const low = String(t).toLowerCase();
+    for(const w of BLOCKED_WORDS){ if(low.includes(w.toLowerCase())) return true; } }
+  return false;
+}
+
+/* No seed questions. The forum shows only real questions from the shared
+   database, or an honest empty state. Fake content is never displayed. */
+
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ const d = JSON.parse(raw); if(Array.isArray(d.questions)) return d; }
+  }catch(e){}
+  return { questions: [], mine: [] };
+}
+function saveLocal(d){ try{ localStorage.setItem(LS_KEY, JSON.stringify(d)); }catch(e){} }
+let db = loadLocal();
+
+async function sb(path, opts){
+  const res = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/" + path, Object.assign({
+    headers:{ apikey: CONFIG.SUPABASE_ANON_KEY, Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY,
+      "Content-Type":"application/json", Prefer:"return=representation" }
+  }, opts||{}));
+  if(!res.ok) throw new Error("supabase "+res.status);
+  return res.status===204 ? null : res.json();
+}
+async function loadShared(){
+  const qs = await sb("heart_questions?select=*&lang=eq.zh&order=created_at.desc&limit=200");
+  const out = [];
+  for(const q of qs){
+    const rs = await sb("heart_replies?question_id=eq."+q.id+"&select=*&order=created_at.asc");
+    out.push({ id:q.id, title:q.title, body:q.body, name:q.display_name||"匿名",
+      ts:new Date(q.created_at).getTime(), seed:!!q.is_seed,
+      replies: rs.map(r=>({text:r.body, ts:new Date(r.created_at).getTime()})) });
+  }
+  return out;
+}
+
+const listEl = document.getElementById("list");
+const emptyEl = document.getElementById("list-empty");
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function when(ts){
+  const days = Math.floor((Date.now()-ts)/86400000);
+  if(days<=0) return "今天"; if(days===1) return "昨天";
+  if(days<30) return days+" 天前";
+  return new Date(ts).toLocaleDateString("zh-CN",{month:"short",day:"numeric",year:"numeric"});
+}
+function qLink(id){ return location.href.split("#")[0] + "#q-" + id; }
+let readCount = 0;
+
+function render(){
+  const qs = db.questions.slice().sort((a,b)=>b.ts-a.ts);
+  listEl.innerHTML = "";
+  emptyEl.hidden = qs.length>0;
+  for(const q of qs){
+    const card = document.createElement("article");
+    card.className = "q"; card.id = "q-"+q.id;
+    card.innerHTML =
+      '<span class="draft-stamp">草稿中</span>'+
+      (q.seed ? '<span class="tag">团队示例</span>' : '')+
+      '<h3>'+esc(q.title)+'</h3>'+
+      '<div class="body">'+esc(q.body)+'</div>'+
+      '<div class="meta">'+esc(q.name||"匿名")+' 发布 · '+when(q.ts)+'</div>'+
+      '<div class="row">'+
+        '<button class="chip rbtn">💬 <span class="n">'+q.replies.length+'</span> 条回复</button>'+
+        '<button class="chip share">分享</button>'+
+        '<a class="report" href="mailto:'+REPORT_EMAIL+'?subject='+encodeURIComponent("举报好烦上的一条帖子")+'&body='+encodeURIComponent("帖子编号："+q.id+"\n标题："+q.title+"\n\n原因：\n")+'">举报</a>'+
+      '</div>'+
+      '<div class="replies">'+
+        q.replies.map(r=>'<div class="reply">'+esc(r.text)+' <span class="when">· '+when(r.ts)+'</span></div>').join("")+
+        '<form class="rform"><input type="text" maxlength="600" placeholder="像朋友一样，实话实说…" aria-label="写回复"><button class="chip" type="submit">回复</button></form>'+
+      '</div>';
+    const rbox = card.querySelector(".replies");
+    card.querySelector(".rbtn").addEventListener("click", ()=>{
+      const opening = !rbox.classList.contains("open");
+      rbox.classList.toggle("open");
+      if(opening){ readCount++; if(readCount>=2) maybeOffer(); }
+    });
+    card.querySelector(".share").addEventListener("click", ()=>shareQ(q));
+    card.querySelector(".rform").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const inp = e.target.querySelector("input");
+      const text = inp.value.trim(); if(!text) return;
+      if(blockedText(text)){ toast(BLOCKED_TOAST); return; }
+      addReply(q.id, text); inp.value="";
+    });
+    listEl.appendChild(card);
+  }
+  const h = location.hash;
+  if(h && h.startsWith("#q-")){
+    const el = document.getElementById(h.slice(1));
+    if(el){
+      el.classList.add("flash"); el.scrollIntoView({block:"center"});
+      const box = el.querySelector(".replies"); if(box) box.classList.add("open");
+    }
+  }
+}
+
+async function addReply(id, text){
+  const q = db.questions.find(x=>x.id===id); if(!q) return;
+  q.replies.push({text:text, ts:Date.now()});
+  if(SHARED){ try{ await sb("heart_replies", {method:"POST", body:JSON.stringify({question_id:id, body:text})}); }catch(e){} }
+  saveLocal(db); render();
+  const el = document.getElementById("q-"+id);
+  if(el){ const box = el.querySelector(".replies"); if(box) box.classList.add("open"); }
+}
+async function shareQ(q){
+  const data = { title:"好烦", text:q.title, url:qLink(q.id) };
+  if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(data.url); toast("链接已复制"); }
+  catch(e){ toast("复制这个链接："+data.url); }
+}
+async function shareHeart(){
+  const data = { title:"好烦 | 说不出口，也没关系",
+    text:"一个公开的情感讨论角。说不出口的问题，可以先写在这里。匿名提问，好好回答。",
+    url: location.href.split("#")[0] };
+  if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(data.url); toast("链接已复制，粘贴到任何地方就能分享。"); }
+  catch(e){ toast("复制这个链接："+data.url); }
+}
+document.getElementById("share-app").addEventListener("click", shareHeart);
+document.getElementById("share-hero").addEventListener("click", shareHeart);
+
+document.getElementById("ask-form").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const title = document.getElementById("q-title").value.trim();
+  const body = document.getElementById("q-body").value.trim();
+  const name = document.getElementById("q-name").value.trim() || "匿名";
+  if(!title || !body) return;
+  if(blockedText(title, body, name)){ toast(BLOCKED_TOAST); return; }
+  const q = { id:"q"+Date.now().toString(36), title:title, body:body, name:name, ts:Date.now(), seed:false, replies:[] };
+  if(SHARED){
+    try{
+      const rows = await sb("heart_questions", {method:"POST", body:JSON.stringify({title:title, body:body, display_name:name, lang:"zh"})});
+      if(rows && rows[0]) q.id = rows[0].id;
+    }catch(e){}
+  }
+  db.questions.unshift(q); db.mine.push(q.id);
+  saveLocal(db); render();
+  e.target.reset();
+  document.getElementById("q-"+q.id).scrollIntoView({block:"center"});
+  toast("你的问题发出去了");
+  maybeOffer();
+});
+
+/* ---------- Conversion prompt: once per session, after reading or posting ---------- */
+function maybeOffer(){
+  if(sessionStorage.getItem("heart-cn-offer-seen")) return;
+  sessionStorage.setItem("heart-cn-offer-seen","1");
+  setTimeout(()=>document.getElementById("offer-prompt").classList.add("show"), 900);
+}
+document.getElementById("offer-x").addEventListener("click", ()=>{
+  document.getElementById("offer-prompt").classList.remove("show");
+});
+
+/* ---------- Install hint: returning visitors, once only ---------- */
+(function(){
+  let visits = 0;
+  try{ visits = parseInt(localStorage.getItem("heart-cn-visits")||"0",10)+1; localStorage.setItem("heart-cn-visits", String(visits)); }catch(e){}
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", (e)=>{ e.preventDefault(); deferred = e; });
+  function showInstall(){
+    if(standalone) return;
+    try{ if(localStorage.getItem("heart-cn-install-seen")) return; localStorage.setItem("heart-cn-install-seen","1"); }catch(e){ return; }
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(isIOS && !deferred){
+      document.getElementById("install-text").textContent =
+        "把「好烦」添加到主屏幕：点分享键，再选「添加到主屏幕」，凌晨一点，它也在这里。";
+      document.getElementById("install-btn").style.display = "none";
+    }
+    document.getElementById("install-prompt").classList.add("show");
+  }
+  document.getElementById("install-x").addEventListener("click", ()=>{
+    document.getElementById("install-prompt").classList.remove("show");
+  });
+  document.getElementById("install-btn").addEventListener("click", async ()=>{
+    document.getElementById("install-prompt").classList.remove("show");
+    if(deferred){ deferred.prompt(); try{ await deferred.userChoice; }catch(e){} deferred = null; }
+  });
+  if(visits>=2) setTimeout(showInstall, 2500);
+})();
+
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2400);
+}
+
+(async function(){
+  if(SHARED){
+    try{
+      db.questions = await loadShared();
+    }catch(e){ db.questions = []; toast("这里暂时连不上，过一会儿再试试。"); }
+  }
+  render();
+})();
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+
+<script>
+let deferredPrompt2 = null;
+window.addEventListener("beforeinstallprompt", function(e){ deferredPrompt2 = e; var b = document.getElementById("install-btn-2"); if(b) b.style.display = ""; });
+var installBtn2 = document.getElementById("install-btn-2");
+if(installBtn2){ installBtn2.addEventListener("click", async function(){ if(!deferredPrompt2) return; deferredPrompt2.prompt(); try{ await deferredPrompt2.userChoice; }catch(e){} deferredPrompt2 = null; installBtn2.style.display = "none"; }); }
+</script>
+</body>
+</html>

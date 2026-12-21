@@ -1,0 +1,32 @@
+{
+  "background_color": "#0B2C1C",
+  "description": "一面留给思念的公共墙。写一封信，留给想念的人，也可以把它做成纪念。",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": ".",
+  "name": "想你",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "想你",
+  "start_url": ".",
+  "theme_color": "#0E3524"
+}
