@@ -1,12 +1,12 @@
 /* The Wall — service worker. Cache-first app shell, offline friendly. */
-const CACHE = "tsim-wall-v12";
+const CACHE = "tsim-wall-v13";
 const SHELL = [
   ".",
   "index.html",
   "leave-a-note.html",
   "privacy.html",
   "terms.html",
-  "manifest.json",
+  "manifest-v2.json",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/apple-touch-icon.png"
