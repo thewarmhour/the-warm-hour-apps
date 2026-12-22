@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>To Someone I Miss | The Public Wall</title>
-<meta name="description" content="A public wall for the people we miss. Leave a few words for someone you carry with you, read the notes others left, and keep the ones that matter.">
+<title>The Wall — Say What You Need to Say</title>
+<meta name="description" content="A public wall for anything you need to say. Vent, record a mood, leave words for someone or for no one at all. Pin it to the wall and walk away lighter.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0E3524">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Someone I Miss">
+<meta name="apple-mobile-web-app-title" content="The Wall">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="To Someone I Miss">
-<meta property="og:title" content="To Someone I Miss — The Public Wall">
-<meta property="og:description" content="A quiet public wall for the people we miss. Leave a note for someone you carry with you.">
+<meta property="og:site_name" content="The Wall">
+<meta property="og:title" content="The Wall — Say What You Need to Say">
+<meta property="og:description" content="A public wall for anything you need to say: a rant, a mood, a confession, a letter to someone. Pin it here.">
 <meta property="og:image" content="https://thewarmhour.github.io/the-warm-hour-apps/wall/og-image.jpg"
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="To Someone I Miss — The Public Wall">
-<meta name="twitter:description" content="A quiet public wall for the people we miss. Leave a note for someone you carry with you.">
+<meta name="twitter:title" content="The Wall — Say What You Need to Say">
+<meta name="twitter:description" content="A public wall for anything you need to say: a rant, a mood, a confession, a letter to someone. Pin it here.">
 <meta name="twitter:image" content="https://thewarmhour.github.io/the-warm-hour-apps/wall/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,7 +212,7 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
 <header>
   <div class="hwrap">
     <img src="icons/icon-192.png" alt="">
-    <a class="brand" href="./">To Someone I Miss</a>
+    <a class="brand" href="./">The Wall</a>
     <nav>
       <a href="#leave">Leave a note</a>
       <a href="#keepsakes">Keepsakes</a>
@@ -226,8 +226,8 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
 
 <main>
   <div class="hero">
-    <p class="kicker">A public wall for the people we miss</p>
-    <h1>Who do you miss?</h1>
+    <p class="kicker">A public wall for anything you need to say</p>
+    <h1>Say it here.</h1>
     <p>A few words, a place on the wall. No account, no audience to perform for. Just the note, left where others who understand can find it.</p>
     <a class="btn" href="#leave">Leave a note</a>
     <button class="btn ghost" id="share-hero" type="button">Share this wall</button>
@@ -235,22 +235,22 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
 
   <section id="wall-sec">
     <h2 class="sec">The Wall</h2>
-    <p class="sub">Letters pinned to the wall by people who are carrying someone with them.</p>
+    <p class="sub">Notes pinned by people getting something off their chest: a rant, a mood, a confession, a letter to someone. All of it belongs here.</p>
     <div class="wall" id="wall"></div>
-    <p class="empty" id="wall-empty" hidden>This wall is waiting for its first letter. Yours could be the one that starts it.</p>
+    <p class="empty" id="wall-empty" hidden>This wall is waiting for its first note. Yours could be the one that starts it.</p>
   </section>
 
   <section id="leave">
-    <h2 class="sec">Write a letter</h2>
-    <p class="sub">Free to post. It goes up on the wall as a letter, right away. Only share what you are comfortable making public. <a href="leave-a-note.html">Not sure what to write?</a></p>
+    <h2 class="sec">Pin a note</h2>
+    <p class="sub">Free to post. It goes up on the wall right away. Only share what you are comfortable making public. <a href="leave-a-note.html">Not sure what to write?</a></p>
     <form class="note-form" id="note-form">
-      <label for="f-to">To</label>
-      <input type="text" id="f-to" maxlength="60" placeholder="Mom, Grandpa, Daisy, my old friend…" required>
+      <label for="f-to">Who is it for? <span style="color:#B49B8A">(optional)</span></label>
+      <input type="text" id="f-to" maxlength="60" placeholder="A person, your boss, the world, yourself, no one…">
       <label for="f-msg">Your note</label>
-      <textarea id="f-msg" maxlength="500" placeholder="One thing you remember, or one thing you wish you'd said." required></textarea>
+      <textarea id="f-msg" maxlength="500" placeholder="Whatever you need to say: vent, confess, record the mood, or write the words you never said." required></textarea>
       <label for="f-from">From <span style="color:#B49B8A">(optional)</span></label>
       <input type="text" id="f-from" maxlength="60" placeholder="Your name, or leave it blank">
-      <label for="f-photo">Add a photo <span style="color:#B49B8A">(optional, it will hang beside your letter)</span></label>
+      <label for="f-photo">Add a photo <span style="color:#B49B8A">(optional, it will hang beside your note)</span></label>
       <input type="file" id="f-photo" accept="image/jpeg,image/png,image/webp">
       <img id="f-photo-preview" alt="" hidden>
       <div class="check">
@@ -303,7 +303,7 @@ footer{border-top:1px solid rgba(217,164,91,.3);margin-top:56px}
 
 <footer>
   <div class="fwrap">
-    <span>To Someone I Miss · part of The Warm Hour</span>
+    <span>The Wall · part of The Warm Hour</span>
     <a href="leave-a-note.html">What to write</a>
     <a href="privacy.html">Privacy and safety</a>
     <a href="terms.html">Terms</a>
@@ -340,7 +340,7 @@ document.getElementById("app-refresh").addEventListener("click", async () => {
 <div class="prompt-card" id="install-prompt" role="dialog" aria-label="Add to home screen">
   <button class="x" id="install-x" aria-label="Dismiss">&times;</button>
   <h3>Keep the wall close</h3>
-  <p id="install-text">Add To Someone I Miss to your home screen, so the wall is there on the days you need it.</p>
+  <p id="install-text">Add The Wall to your home screen, so it is there whenever something needs saying.</p>
   <button class="btn small" id="install-btn">Add to Home Screen</button>
 </div>
 
@@ -417,8 +417,8 @@ function render(){
     card.innerHTML =
       '<div class="stamp"><img src="icons/icon-192.png" alt=""><span>Forever</span></div>'+
       '<div class="postmark"><span>'+postmarkFor(n.ts)+'</span></div>'+
-      '<div class="to">Dear '+esc(n.to)+',</div>'+
-      (n.photo ? '<div class="photo"><img src="'+esc(n.photo)+'" alt="A photo left with this letter" loading="lazy"></div>' : '')+
+      (n.to ? '<div class="to">Dear '+esc(n.to)+',</div>' : '')+
+      (n.photo ? '<div class="photo"><img src="'+esc(n.photo)+'" alt="A photo left with this note" loading="lazy"></div>' : '')+
       '<div class="msg">'+esc(n.text)+'</div>'+
       (n.from ? '<div class="from">&mdash; '+esc(n.from)+'</div>' : '')+
       '<div class="meta">'+when(n.ts)+'</div>'+
@@ -473,14 +473,14 @@ async function addComment(id, text){
   if(el){ const box = el.querySelector(".comments"); if(box) box.classList.add("open"); }
 }
 async function shareNote(n){
-  const data = { title:"To Someone I Miss", text:"To "+n.to+": "+n.text, url: noteLink(n.id) };
+  const data = { title:"The Wall", text:(n.to ? "To "+n.to+": " : "")+n.text, url: noteLink(n.id) };
   if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(data.url); toast("Link copied"); }
   catch(e){ toast("Copy this link: "+data.url); }
 }
 async function shareWall(){
-  const data = { title:"To Someone I Miss — The Public Wall",
-    text:"A public wall for the people we miss. Leave a letter for someone you carry with you.",
+  const data = { title:"The Wall — Say What You Need to Say",
+    text:"A public wall for anything you need to say. Pin a note and walk away lighter.",
     url: location.href.split("#")[0] };
   if(navigator.share){ try{ await navigator.share(data); return; }catch(e){ if(e && e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(data.url); toast("Link copied. Paste it anywhere to share."); }
@@ -518,13 +518,13 @@ document.getElementById("note-form").addEventListener("submit", async (e)=>{
   const to = document.getElementById("f-to").value.trim();
   const text = document.getElementById("f-msg").value.trim();
   const from = document.getElementById("f-from").value.trim();
-  if(!to || !text) return;
+  if(!text) return;
   const note = { id:"n"+Date.now().toString(36), to:to, from:from, text:text, photo:"", ts:Date.now(), hearts:0, comments:[] };
   if(SHARED){
     const fileEl = document.getElementById("f-photo");
     if(fileEl.files && fileEl.files[0]){
       try{ note.photo = await uploadPhoto(fileEl.files[0]); }
-      catch(err){ toast("The photo could not be added. Posting your letter without it."); }
+      catch(err){ toast("The photo could not be added. Posting your note without it."); }
     }
     try{
       const rows = await sb("wall_notes", {method:"POST", body:JSON.stringify({to_name:to, from_name:from||null, body:text, photo_url:note.photo||null})});
@@ -536,7 +536,7 @@ document.getElementById("note-form").addEventListener("submit", async (e)=>{
   e.target.reset();
   document.getElementById("f-photo-preview").hidden = true;
   document.getElementById("note-"+note.id).scrollIntoView({block:"center"});
-  toast("Your letter is on the wall");
+  toast("Your note is on the wall");
   maybeOffer("Your note is on the wall now.");
 });
 
@@ -563,7 +563,7 @@ document.getElementById("offer-x").addEventListener("click", ()=>{
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     if(isIOS && !deferred){
       document.getElementById("install-text").textContent =
-        "Add To Someone I Miss to your home screen: tap the Share button, then \u201CAdd to Home Screen\u201D, so the wall is there on the days you need it.";
+        "Add The Wall to your home screen: tap the Share button, then \u201CAdd to Home Screen\u201D, so it is there whenever something needs saying.";
       document.getElementById("install-btn").style.display = "none";
     }
     document.getElementById("install-prompt").classList.add("show");

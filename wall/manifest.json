@@ -1,6 +1,6 @@
 {
   "background_color": "#0B2C1C",
-  "description": "A public wall for the people we miss. Leave a note, keep a keepsake.",
+  "description": "A public wall for anything you need to say. Pin a note, walk away lighter.",
   "display": "standalone",
   "icons": [
     {
@@ -23,10 +23,10 @@
     }
   ],
   "id": ".",
-  "name": "To Someone I Miss — The Public Wall",
+  "name": "The Wall — Say What You Need to Say",
   "orientation": "portrait",
   "scope": ".",
-  "short_name": "Someone I Miss",
+  "short_name": "The Wall",
   "start_url": ".",
   "theme_color": "#0E3524"
 }
